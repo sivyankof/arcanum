@@ -23,7 +23,7 @@
       <div class="wrap">
         <section data-lang="ru" lang="ru">
           <h1>Политика конфиденциальности Arcanum</h1>
-          <p class="updated">Обновлено: 21 ноября 2026</p>
+          <p class="updated">Обновлено: 30 ноября 2026</p>
 
           <h2>1. Кто мы</h2>
           <p>
@@ -34,14 +34,31 @@
 
           <h2>2. Какие данные и где они хранятся</h2>
           <p>
-            Все ваши данные — дневник, серия, прогресс курса и настройки — хранятся только на этом
-            устройстве. У приложения нет аккаунтов, серверов, аналитики и рекламы: имя, дата рождения,
-            заметки и прогресс не покидают телефон и не передаются третьим лицам.
+            Ваши записи и прогресс — дневник, серия, прогресс курса и настройки — хранятся только на
+            этом устройстве. Аккаунтов и рекламы в приложении нет: имя, дата рождения, заметки,
+            дневник и ответы рефлексии не покидают телефон и никому не передаются.
           </p>
           <p>
             Единственное исключение — подписка: покупку подтверждает ваш магазин (App Store / Google
-            Play), а право на Premium проверяет сервис RevenueCat — он получает чек покупки и анонимный
-            идентификатор установки, без имени, даты рождения и содержимого дневника.
+            Play), а право на Premium проверяет сервис RevenueCat — он получает чек покупки и
+            анонимный идентификатор установки, без имени, даты рождения и содержимого дневника.
+          </p>
+          <p>
+            Анонимная статистика — начиная с версии 1.1.0 и только если вы разрешили её на отдельном
+            экране (передумать можно в любой момент: Настройки → Анонимная статистика). Так мы
+            видим, какие уроки и игры помогают учиться, а где люди останавливаются. Уходит: какие
+            разделы, уроки и игры вы открываете, итоги игр и покупок, язык, страна из настроек
+            телефона, версия приложения, время событий, случайные номера установки и сессии,
+            название и версия библиотеки статистики. Не уходит никогда: имя, дата рождения, заметки,
+            дневник, ответы рефлексии и вопросы к раскладам. Данные принимает сервис PostHog (серверы в ЕС, Франкфурт). Мы не продаём эти данные и не передаём их рекламодателям. События хранятся до 12 месяцев. IP-адрес и местоположение
+            мы не храним.
+          </p>
+          <p>
+            Что значит «анонимная»: у установки есть случайный номер, он не связан с вашим именем,
+            почтой, рекламным идентификатором и аккаунтом Google. В сервисе статистики хранится
+            профиль, в котором есть только этот номер и версия приложения. Номер сбрасывается, когда
+            вы выключаете статистику, и при переустановке; после повторного включения появится новый
+            номер, никак не связанный со старым.
           </p>
           <p>
             Резервную копию вы создаёте сами — кнопкой «Экспорт данных» в настройках — и храните где
@@ -52,22 +69,29 @@
             — мы получаем ваш адрес почты и всё, что есть в письме. Письмо из настроек уже содержит
             блок диагностики: версию приложения, систему, язык, тему и число записей истории, а в
             версии из магазина — ещё и ID покупателя, тот самый анонимный идентификатор установки,
-            который получает RevenueCat. Любую из этих строк можно стереть перед отправкой. Письма
-            мы используем только для ответа, никому их не передаём и по вашей просьбе удалим
-            переписку.
+            который получает RevenueCat. Если статистика включена, в письме есть и строка «ID
+            статистики» — случайный номер установки из сервиса статистики. Любую из этих строк можно
+            стереть перед отправкой. Письма мы используем только для ответа, никому их не передаём и
+            по вашей просьбе удалим переписку.
           </p>
 
           <h2>3. Что именно лежит на устройстве</h2>
-          <p>На устройстве хранятся только те данные, которые вы сами создаёте в приложении:</p>
+          <p>
+            На устройстве хранятся данные, которые вы создаёте в приложении, и служебные настройки:
+          </p>
           <ul>
             <li>имя и дата рождения, если вы их указали;</li>
             <li>карта дня и история карт;</li>
             <li>дневник, заметки и ответы рефлексии;</li>
             <li>прогресс курса и повторений;</li>
             <li>настройки — язык, тема, время напоминаний;</li>
+            <li>случайный номер установки для статистики — только если статистика включена;</li>
             <li>статус подписки.</li>
           </ul>
-          <p>У нас нет доступа к этим данным: у приложения нет сервера, на который они могли бы попасть.</p>
+          <p>
+            Эти данные не покидают устройство: наружу уходит только то, что описано в разделах 2 и
+            5, — подписка и, с вашего согласия, статистика.
+          </p>
 
           <h2>4. Уведомления</h2>
           <p>
@@ -75,7 +99,7 @@
             push-серверов. Их можно отключить в настройках приложения или системы.
           </p>
 
-          <h2>5. Покупки и подписка</h2>
+          <h2>5. Покупки, подписка и статистика</h2>
           <p>
             Платёж за подписку проводит ваш магазин — App Store или Google Play — по собственным
             правилам и политикам конфиденциальности. Чтобы приложение знало, что подписка активна, сервис
@@ -85,11 +109,17 @@
             Google — <a href="https://policies.google.com/privacy">policies.google.com/privacy</a>,
             RevenueCat — <a href="https://www.revenuecat.com/privacy">revenuecat.com/privacy</a>.
           </p>
+          <p>
+            Анонимную статистику — только с вашего согласия — принимает сервис PostHog, облако ЕС (Франкфурт). В нём хранится профиль только со
+            случайным номером установки и версией приложения. Политика PostHog —
+            <a href="https://posthog.com/privacy">posthog.com/privacy</a>.
+          </p>
 
           <h2>6. Чего мы не делаем</h2>
           <p>
-            В приложении нет аналитики, рекламы, трекеров и аккаунтов. Эти страницы тоже не используют
-            cookies и не загружают сторонние скрипты.
+            В приложении нет рекламы, рекламных трекеров и аккаунтов. Анонимная статистика
+            включается только с вашего согласия и выключается в настройках. Эти страницы тоже не
+            используют cookies и не загружают сторонние скрипты.
           </p>
 
           <h2>7. Дети</h2>
@@ -100,9 +130,11 @@
 
           <h2 id="deletion-ru">8. Ваши права и удаление данных</h2>
           <p>
-            Все данные — у вас на устройстве, поэтому вы полностью ими распоряжаетесь: экспортируйте их
-            кнопкой «Экспорт данных» в настройках, а чтобы удалить всё — удалите приложение. Если
-            остались вопросы, напишите на <a href="mailto:arcanum.tarot@icloud.com">arcanum.tarot@icloud.com</a>.
+            Ваши записи и прогресс — у вас на устройстве, поэтому вы полностью ими распоряжаетесь:
+            экспортируйте их кнопкой «Экспорт данных» в настройках, а чтобы удалить — удалите
+            приложение. Данные подписки и статистики лежат у сервисов; как их удалить, написано
+            ниже. Если остались вопросы, напишите на
+            <a href="mailto:arcanum.tarot@icloud.com">arcanum.tarot@icloud.com</a>.
           </p>
           <p>
             Данные о подписке у RevenueCat — историю покупок Arcanum и анонимный идентификатор
@@ -112,6 +144,13 @@
             (имени и аккаунта в ней нет). Удалим в течение 30 дней и подтвердим письмом. Сама подписка
             остаётся у магазина, а право на Premium можно вернуть кнопкой «Восстановить покупки» на
             экране подписки.
+          </p>
+          <p>
+            Данные статистики можно удалить по запросу: напишите на
+            <a href="mailto:arcanum.tarot@icloud.com">arcanum.tarot@icloud.com</a> с темой «Удаление
+            данных» и укажите «ID статистики» (письмо из настроек подставляет его само, пока
+            статистика включена). Удалим профиль и все его события в течение 30 дней и подтвердим
+            письмом. Номер нужен, чтобы найти запись: после выключения статистики он сбрасывается, поэтому при выключении в настройках приложение предложит написать нам с «ID статистики» до сброса номера.
           </p>
 
           <h2>9. Изменения политики</h2>
@@ -135,7 +174,7 @@
 
         <section data-lang="en" lang="en">
           <h1>Arcanum Privacy Policy</h1>
-          <p class="updated">Updated: November 21, 2026</p>
+          <p class="updated">Updated: November 30, 2026</p>
 
           <h2>1. Who we are</h2>
           <p>
@@ -146,40 +185,65 @@
 
           <h2>2. What data we store and where</h2>
           <p>
-            All your data — journal, streak, course progress, and settings — is stored only on this
-            device. The app has no accounts, servers, analytics, or ads: your name, birth date, notes,
-            and progress never leave the phone and are not shared with anyone.
+            Your entries and progress — journal, streak, course progress, and settings — are stored
+            only on this device. The app has no accounts or ads: your name, birth date, notes,
+            journal, and reflection answers never leave the phone and are not shared with anyone.
           </p>
           <p>
-            The one exception is the subscription: the purchase is confirmed by your store (App Store /
-            Google Play), and your Premium access is verified by RevenueCat, which receives the purchase
-            receipt and an anonymous install identifier — no name, birth date, or journal contents.
+            The one exception is the subscription: the purchase is confirmed by your store (App
+            Store / Google Play), and your Premium access is verified by RevenueCat, which receives
+            the purchase receipt and an anonymous install identifier — no name, birth date, or
+            journal contents.
           </p>
           <p>
-            You create backups yourself — with “Export data” in Settings — and keep them wherever you
-            like. Deleting the app deletes all its data from the device.
+            Anonymous statistics — from version 1.1.0, and only if you allow them on a separate
+            screen (you can change your mind anytime: Settings → Anonymous statistics). This is how
+            we see which lessons and games help people learn, and where they stop. What is sent:
+            which sections, lessons, and games you open, game and purchase results, language, the
+            country from your phone settings, app version, event times, random install and session
+            numbers, and the name and version of the statistics library. Never sent: your name,
+            birth date, notes, journal, reflection answers, and spread questions. The data is received by PostHog (servers in the EU, Frankfurt). We do not sell this data and do not pass it to advertisers. Events are kept for up
+            to 12 months. We do not store your IP address or location.
+          </p>
+          <p>
+            What “anonymous” means: each install has a random number that is not linked to your
+            name, email, advertising ID, or Google account. The statistics service holds a profile
+            with only this number and the app version. The number is reset when you turn statistics
+            off and when you reinstall the app; after you turn them on again you get a new number
+            with no link to the old one.
+          </p>
+          <p>
+            You create backups yourself — with “Export data” in Settings — and keep them wherever
+            you like. Deleting the app deletes all its data from the device.
           </p>
           <p>
             If you write to us — via “Feedback &amp; issues” in Settings or from any address — we
             receive your email address and whatever the message contains. A message sent from
             Settings already includes a diagnostics block: app version, system, language, theme, and
             number of history entries, and in the store version also your Customer ID — the same
-            anonymous install identifier that RevenueCat receives. You can delete any of these lines
-            before sending. We use emails only to reply, never share them, and will delete the
-            conversation on request.
+            anonymous install identifier that RevenueCat receives. When statistics are on, the
+            message also has a “Statistics ID” line — the random install number from the statistics
+            service. You can delete any of these lines before sending. We use emails only to reply,
+            never share them, and will delete the conversation on request.
           </p>
 
           <h2>3. What exactly is kept on the device</h2>
-          <p>The device keeps only the data you create in the app yourself:</p>
+          <p>
+            The device keeps the data you create in the app and its service settings:
+          </p>
           <ul>
             <li>your name and birth date, if you entered them;</li>
             <li>the card of the day and its history;</li>
             <li>the journal, notes, and reflection answers;</li>
             <li>course and review progress;</li>
             <li>settings — language, theme, reminder times;</li>
+            <li>the random install number for statistics — only if statistics are on;</li>
             <li>subscription status.</li>
           </ul>
-          <p>We have no access to this data: the app has no server it could be sent to.</p>
+          <p>
+            This data does not leave the device: only what is described in sections 2 and 5 is sent
+            out — the subscription and, with your consent, statistics.
+          </p>
 
           <h2>4. Notifications</h2>
           <p>
@@ -187,7 +251,7 @@
             servers. You can turn them off in the app or system settings.
           </p>
 
-          <h2>5. Purchases and subscription</h2>
+          <h2>5. Purchases, subscription, and statistics</h2>
           <p>
             Subscription payments are processed by your store — App Store or Google Play — under their
             own rules and privacy policies. So that the app knows your subscription is active, RevenueCat
@@ -197,11 +261,16 @@
             Google — <a href="https://policies.google.com/privacy">policies.google.com/privacy</a>,
             RevenueCat — <a href="https://www.revenuecat.com/privacy">revenuecat.com/privacy</a>.
           </p>
+          <p>
+            Anonymous statistics — only with your consent — are received by PostHog, EU cloud (Frankfurt). It holds a profile with only the
+            random install number and the app version. PostHog policy — <a href="https://posthog.com/privacy">posthog.com/privacy</a>.
+          </p>
 
           <h2>6. What we don't do</h2>
           <p>
-            The app has no analytics, ads, trackers, or accounts. These pages also use no cookies and
-            load no third-party scripts.
+            The app has no ads, advertising trackers, or accounts. Anonymous statistics are turned
+            on only with your consent and can be turned off in Settings. These pages also use no
+            cookies and load no third-party scripts.
           </p>
 
           <h2>7. Children</h2>
@@ -212,8 +281,10 @@
 
           <h2 id="deletion-en">8. Your rights and deleting data</h2>
           <p>
-            All data lives on your device, so it is fully in your hands: export it with “Export data” in
-            Settings, and to delete everything, delete the app. If you have questions, write to
+            Your entries and progress live on your device, so they are fully in your hands: export
+            them with “Export data” in Settings, and to delete them, delete the app. Subscription
+            and statistics data are held by the services; how to delete them is described below. If
+            you have questions, write to
             <a href="mailto:arcanum.tarot@icloud.com">arcanum.tarot@icloud.com</a>.
           </p>
           <p>
@@ -223,6 +294,13 @@
             “Data deletion” and attach the order number from your App Store / Google Play receipt or your Customer ID (a message sent from Settings includes it automatically) so we can find your record (it contains no name or account). We will delete it within 30 days and
             confirm by email. The subscription itself stays with your store, and Premium access can be
             brought back with “Restore purchases” on the subscription screen.
+          </p>
+          <p>
+            Statistics data can be deleted on request: write to
+            <a href="mailto:arcanum.tarot@icloud.com">arcanum.tarot@icloud.com</a> with the subject
+            “Data deletion” and give your “Statistics ID” (a message sent from Settings includes it
+            automatically while statistics are on). We will delete the profile and all its events
+            within 30 days and confirm by email. The number is what lets us find the record: it is reset when you turn statistics off, so when you turn them off in Settings, the app offers to write to us with your “Statistics ID” before the number is reset.
           </p>
 
           <h2>9. Changes to this policy</h2>
@@ -246,7 +324,7 @@
 
         <section data-lang="es" lang="es">
           <h1>Política de Privacidad de Arcanum</h1>
-          <p class="updated">Actualizado: 21 de noviembre de 2026</p>
+          <p class="updated">Actualizado: 30 de noviembre de 2026</p>
 
           <h2>1. Quiénes somos</h2>
           <p>
@@ -257,16 +335,35 @@
 
           <h2>2. Qué datos guardamos y dónde</h2>
           <p>
-            Todos tus datos — el diario, la racha, el progreso del curso y los ajustes — se guardan solo
-            en este dispositivo. La app no tiene cuentas, servidores, analítica ni publicidad: tu nombre,
-            tu fecha de nacimiento, tus notas y tu progreso no salen del teléfono ni se comparten con
-            nadie.
+            Tus entradas y tu progreso — el diario, la racha, el progreso del curso y los ajustes —
+            se guardan solo en este dispositivo. La app no tiene cuentas ni publicidad: tu nombre,
+            tu fecha de nacimiento, tus notas, el diario y las respuestas de reflexión no salen del
+            teléfono ni se comparten con nadie.
           </p>
           <p>
-            La única excepción es la suscripción: la compra la confirma tu tienda (App Store / Google
-            Play) y el acceso Premium lo verifica el servicio RevenueCat, que recibe el recibo de compra y
-            un identificador anónimo de la instalación — sin nombre, fecha de nacimiento ni contenido del
-            diario.
+            La única excepción es la suscripción: la compra la confirma tu tienda (App Store /
+            Google Play) y el acceso Premium lo verifica el servicio RevenueCat, que recibe el
+            recibo de compra y un identificador anónimo de la instalación — sin nombre, fecha de
+            nacimiento ni contenido del diario.
+          </p>
+          <p>
+            Estadísticas anónimas — desde la versión 1.1.0 y solo si las permites en una pantalla
+            aparte (puedes cambiar de opinión cuando quieras: Ajustes → Estadísticas anónimas). Así
+            vemos qué lecciones y juegos ayudan a aprender y dónde se detiene la gente. Se envía:
+            qué secciones, lecciones y juegos abres, los resultados de los juegos y de las compras,
+            el idioma, el país según los ajustes del teléfono, la versión de la app, la hora de los
+            eventos, números aleatorios de instalación y de sesión, y el nombre y la versión de la
+            biblioteca de estadísticas. Nunca se envía: tu nombre, tu fecha de nacimiento, tus
+            notas, el diario, las respuestas de reflexión ni las preguntas de las tiradas. Los datos los recibe el servicio PostHog (servidores en la UE, Fráncfort). No vendemos estos datos ni los compartimos con anunciantes.
+            Los eventos se conservan hasta 12 meses. No guardamos tu dirección IP ni tu ubicación.
+          </p>
+          <p>
+            Qué significa «anónimas»: cada instalación tiene un número aleatorio que no está
+            vinculado a tu nombre, tu correo, tu ID de publicidad ni tu cuenta de Google.
+            El servicio de estadísticas guarda un perfil que contiene solo ese número y la versión
+            de la app. El número se restablece cuando desactivas las estadísticas y al reinstalar la
+            app; si las vuelves a activar, recibes un número nuevo sin ninguna relación con el
+            anterior.
           </p>
           <p>
             Tú creas las copias de seguridad con «Exportar datos» en los ajustes y las guardas donde
@@ -278,22 +375,30 @@
             mensaje enviado desde los ajustes ya incluye un bloque de diagnóstico: versión de la
             app, sistema, idioma, tema y número de entradas del historial, y en la versión de la
             tienda también tu ID de cliente, el mismo identificador anónimo de la instalación que
-            recibe RevenueCat. Puedes borrar cualquiera de estas líneas antes de enviarlo. Usamos
-            los correos solo para responderte, no los compartimos con nadie y, si lo pides,
-            eliminaremos la conversación.
+            recibe RevenueCat. Si las estadísticas están activadas, el mensaje incluye además la
+            línea «ID de estadísticas»: el número aleatorio de la instalación en el servicio de
+            estadísticas. Puedes borrar cualquiera de estas líneas antes de enviarlo. Usamos los
+            correos solo para responderte, no los compartimos con nadie y, si lo pides, eliminaremos
+            la conversación.
           </p>
 
           <h2>3. Qué se guarda exactamente en el dispositivo</h2>
-          <p>En el dispositivo se guardan solo los datos que tú mismo creas en la app:</p>
+          <p>
+            El dispositivo guarda los datos que creas en la app y algunos ajustes internos de la app:
+          </p>
           <ul>
             <li>tu nombre y fecha de nacimiento, si los indicaste;</li>
             <li>la carta del día y su historial;</li>
             <li>el diario, las notas y las respuestas de reflexión;</li>
             <li>el progreso del curso y de las repeticiones;</li>
             <li>los ajustes — idioma, tema, horarios de los recordatorios;</li>
+            <li>el número aleatorio de instalación para las estadísticas — solo si las estadísticas están activadas;</li>
             <li>el estado de la suscripción.</li>
           </ul>
-          <p>No tenemos acceso a estos datos: la app no tiene un servidor al que pudieran llegar.</p>
+          <p>
+            Estos datos no salen del dispositivo: solo se envía lo descrito en las secciones 2 y 5 —
+            la suscripción y, con tu permiso, las estadísticas.
+          </p>
 
           <h2>4. Notificaciones</h2>
           <p>
@@ -301,7 +406,7 @@
             dispositivo, sin servidores push. Puedes desactivarlas en los ajustes de la app o del sistema.
           </p>
 
-          <h2>5. Compras y suscripción</h2>
+          <h2>5. Compras, suscripción y estadísticas</h2>
           <p>
             El pago de la suscripción lo procesa tu tienda — App Store o Google Play — según sus propias
             reglas y políticas de privacidad. Para que la app sepa que la suscripción está activa, el
@@ -311,11 +416,17 @@
             Google — <a href="https://policies.google.com/privacy">policies.google.com/privacy</a>,
             RevenueCat — <a href="https://www.revenuecat.com/privacy">revenuecat.com/privacy</a>.
           </p>
+          <p>
+            Las estadísticas anónimas — solo con tu permiso — las recibe PostHog, en su nube de la UE (Fráncfort). Guarda un
+            perfil solo con el número aleatorio de instalación y la versión de la app. Política de privacidad de
+            PostHog: <a href="https://posthog.com/privacy">posthog.com/privacy</a>.
+          </p>
 
           <h2>6. Qué no hacemos</h2>
           <p>
-            La app no tiene analítica, publicidad, rastreadores ni cuentas. Estas páginas tampoco usan
-            cookies ni cargan scripts de terceros.
+            La app no tiene publicidad, rastreadores publicitarios ni cuentas. Las estadísticas
+            anónimas se activan solo con tu permiso y se desactivan en los ajustes. Estas páginas
+            tampoco usan cookies ni cargan scripts de terceros.
           </p>
 
           <h2>7. Menores de edad</h2>
@@ -326,9 +437,11 @@
 
           <h2 id="deletion-es">8. Tus derechos y la eliminación de datos</h2>
           <p>
-            Todos los datos están en tu dispositivo, así que dependen totalmente de ti: expórtalos con
-            «Exportar datos» en los ajustes, y para borrarlo todo, borra la app. Si tienes dudas,
-            escríbenos a <a href="mailto:arcanum.tarot@icloud.com">arcanum.tarot@icloud.com</a>.
+            Tus entradas y tu progreso están en tu dispositivo, así que los controlas por completo:
+            expórtalos con «Exportar datos» en los ajustes y, para eliminarlos, desinstala la app. Los
+            datos de la suscripción y de las estadísticas se guardan en esos servicios; más abajo
+            se explica cómo eliminarlos. Si tienes preguntas, escribe a
+            <a href="mailto:arcanum.tarot@icloud.com">arcanum.tarot@icloud.com</a>.
           </p>
           <p>
             Los datos de la suscripción que guarda RevenueCat — el historial de compras de Arcanum y el
@@ -338,6 +451,14 @@
             plazo de 30 días y te lo confirmaremos por correo. La suscripción en sí se queda en tu
             tienda, y el acceso Premium se puede recuperar con «Restaurar compras» en la pantalla de
             suscripción.
+          </p>
+          <p>
+            Puedes pedirnos que eliminemos los datos de las estadísticas: escríbenos a
+            <a href="mailto:arcanum.tarot@icloud.com">arcanum.tarot@icloud.com</a> con el asunto
+            «Eliminación de datos» e indica tu «ID de estadísticas» (el mensaje enviado desde los
+            ajustes lo incluye automáticamente mientras las estadísticas estén activadas).
+            Eliminaremos el perfil y todos sus eventos en un plazo de 30 días y te lo confirmaremos
+            por correo. El número sirve para encontrar el registro: se restablece al desactivar las estadísticas, así que, cuando las desactivas en los ajustes, la app te propone escribirnos con tu «ID de estadísticas» antes de restablecer el número.
           </p>
 
           <h2>9. Cambios en esta política</h2>
@@ -361,7 +482,7 @@
 
         <section data-lang="pt" lang="pt">
           <h1>Política de Privacidade do Arcanum</h1>
-          <p class="updated">Atualizado: 21 de novembro de 2026</p>
+          <p class="updated">Atualizado: 30 de novembro de 2026</p>
 
           <h2>1. Quem somos</h2>
           <p>
@@ -373,42 +494,69 @@
 
           <h2>2. Quais dados guardamos e onde</h2>
           <p>
-            Todos os seus dados — diário, ofensiva, progresso do curso e configurações — ficam guardados
-            apenas neste dispositivo. O app não tem contas, servidores, análise de uso nem publicidade:
-            seu nome, data de nascimento, anotações e progresso não saem do telefone nem são
-            compartilhados com ninguém.
+            Suas anotações e seu progresso — diário, ofensiva, progresso do curso e configurações —
+            ficam guardados apenas neste dispositivo. O app não tem contas nem publicidade: seu
+            nome, data de nascimento, anotações, diário e respostas de reflexão não saem do celular
+            nem são compartilhados com ninguém.
           </p>
           <p>
             A única exceção é a assinatura: a compra é confirmada pela sua loja (App Store / Google
-            Play), e o acesso Premium é verificado pelo serviço RevenueCat, que recebe o recibo da compra
-            e um identificador anônimo da instalação — sem nome, data de nascimento nem conteúdo do
-            diário.
+            Play), e o acesso Premium é verificado pelo serviço RevenueCat, que recebe o recibo da
+            compra e um identificador anônimo da instalação — sem nome, data de nascimento nem
+            conteúdo do diário.
           </p>
           <p>
-            Você cria as cópias de segurança por conta própria — com “Exportar dados” nas configurações —
-            e guarda onde preferir. Desinstalar o app apaga todos os dados dele do dispositivo.
+            Estatísticas anônimas — a partir da versão 1.1.0 e só se você permitir em uma tela
+            separada (você pode mudar de ideia quando quiser: Configurações → Estatísticas
+            anônimas). Assim vemos quais aulas e jogos ajudam a aprender e onde as pessoas param. O
+            que é enviado: quais seções, aulas e jogos você abre, os resultados dos jogos e das
+            compras, o idioma, o país definido nas configurações do celular, a versão do app, o horário dos
+            eventos, números aleatórios da instalação e da sessão, e o nome e a versão da biblioteca
+            de estatísticas. O que nunca é enviado: seu nome, data de nascimento, anotações, diário,
+            respostas de reflexão e perguntas das tiragens. Os dados são recebidos pelo serviço PostHog (servidores na UE, Frankfurt). Não vendemos esses dados nem os repassamos a anunciantes. Os eventos ficam guardados por
+            até 12 meses. Não guardamos seu endereço IP nem sua localização.
+          </p>
+          <p>
+            O que significa “anônimas”: cada instalação tem um número aleatório que não está ligado
+            ao seu nome, ao seu e-mail, ao seu ID de publicidade nem à sua conta do Google. O serviço
+            de estatísticas guarda um perfil que contém apenas esse número e a versão do app. O
+            número é redefinido quando você desativa as estatísticas e ao reinstalar o app; se você
+            as ativar de novo, receberá um número novo, sem nenhuma ligação com o anterior.
+          </p>
+          <p>
+            Você cria as cópias de segurança por conta própria — com “Exportar dados” nas
+            configurações — e guarda onde preferir. Desinstalar o app apaga todos os dados dele do
+            dispositivo.
           </p>
           <p>
             Se você nos escrever — por “Contato e problemas” nas configurações ou de qualquer
             endereço —, recebemos seu endereço de e-mail e tudo o que estiver na mensagem. A
             mensagem enviada pelas configurações já inclui um bloco de diagnóstico: versão do app,
             sistema, idioma, tema e número de registros do histórico, e na versão da loja também seu
-            ID do cliente, o mesmo identificador anônimo da instalação que o RevenueCat recebe. Você
-            pode apagar qualquer uma dessas linhas antes de enviar. Usamos os e-mails só para
-            responder, não os compartilhamos com ninguém e, se você pedir, apagaremos a conversa.
+            ID do cliente, o mesmo identificador anônimo da instalação que o RevenueCat recebe. Se
+            as estatísticas estiverem ativadas, a mensagem inclui também a linha “ID de
+            estatísticas”: o número aleatório da instalação no serviço de estatísticas. Você pode
+            apagar qualquer uma dessas linhas antes de enviar. Usamos os e-mails só para responder,
+            não os compartilhamos com ninguém e, se você pedir, apagaremos a conversa.
           </p>
 
           <h2>3. O que exatamente fica no dispositivo</h2>
-          <p>No dispositivo ficam guardados apenas os dados que você mesmo cria no app:</p>
+          <p>
+            O dispositivo guarda os dados que você cria no app e algumas configurações internas do app:
+          </p>
           <ul>
             <li>seu nome e data de nascimento, se você os informou;</li>
             <li>a carta do dia e seu histórico;</li>
             <li>o diário, as anotações e as respostas de reflexão;</li>
             <li>o progresso do curso e das revisões;</li>
             <li>as configurações — idioma, tema, horários dos lembretes;</li>
+            <li>o número aleatório da instalação para as estatísticas — só se as estatísticas estiverem ativadas;</li>
             <li>o status da assinatura.</li>
           </ul>
-          <p>Não temos acesso a esses dados: o app não tem um servidor para o qual eles pudessem ir.</p>
+          <p>
+            Esses dados não saem do dispositivo: só é enviado o que está descrito nas seções 2 e 5 —
+            a assinatura e, com a sua permissão, as estatísticas.
+          </p>
 
           <h2>4. Notificações</h2>
           <p>
@@ -416,7 +564,7 @@
             servidores push. Você pode desativá-las nas configurações do app ou do sistema.
           </p>
 
-          <h2>5. Compras e assinatura</h2>
+          <h2>5. Compras, assinatura e estatísticas</h2>
           <p>
             O pagamento da assinatura é processado pela sua loja — App Store ou Google Play — conforme as
             próprias regras e políticas de privacidade. Para que o app saiba que a assinatura está ativa,
@@ -426,11 +574,17 @@
             Google — <a href="https://policies.google.com/privacy">policies.google.com/privacy</a>,
             RevenueCat — <a href="https://www.revenuecat.com/privacy">revenuecat.com/privacy</a>.
           </p>
+          <p>
+            As estatísticas anônimas — só com a sua permissão — são recebidas pelo PostHog, na nuvem da UE (Frankfurt). Ele guarda um perfil
+            apenas com o número aleatório da instalação e a versão do app. Política de privacidade do
+            PostHog: <a href="https://posthog.com/privacy">posthog.com/privacy</a>.
+          </p>
 
           <h2>6. O que não fazemos</h2>
           <p>
-            O app não tem análise de uso, publicidade, rastreadores nem contas. Estas páginas também não
-            usam cookies nem carregam scripts de terceiros.
+            O app não tem publicidade, rastreadores de publicidade nem contas. As estatísticas
+            anônimas só são ativadas com a sua permissão e podem ser desativadas nas configurações.
+            Estas páginas também não usam cookies nem carregam scripts de terceiros.
           </p>
 
           <h2>7. Crianças</h2>
@@ -441,17 +595,27 @@
 
           <h2 id="deletion-pt">8. Seus direitos e a exclusão de dados</h2>
           <p>
-            Todos os dados estão no seu dispositivo, então dependem totalmente de você: exporte-os com
-            “Exportar dados” nas configurações, e para apagar tudo, desinstale o app. Se tiver dúvidas,
-            escreva para <a href="mailto:arcanum.tarot@icloud.com">arcanum.tarot@icloud.com</a>.
+            Suas anotações e seu progresso estão no seu dispositivo, então você os controla por
+            completo: exporte-os com “Exportar dados” nas configurações e, para apagá-los,
+            desinstale o app. Os dados da assinatura e das estatísticas ficam nesses serviços; veja
+            abaixo como apagá-los. Se tiver dúvidas, escreva para
+            <a href="mailto:arcanum.tarot@icloud.com">arcanum.tarot@icloud.com</a>.
           </p>
           <p>
             Os dados da assinatura guardados pelo RevenueCat — o histórico de compras do Arcanum e o
             identificador anônimo da instalação — podem ser apagados a pedido: escreva para
             <a href="mailto:arcanum.tarot@icloud.com">arcanum.tarot@icloud.com</a> com o assunto
-            “Exclusão de dados” e anexe o número do pedido do recibo de App Store / Google Play ou seu ID do cliente (a mensagem enviada pelas configurações já o inclui) para que possamos encontrar seu registro (ele não contém nome nem conta). Vamos apagá-lo em até
+            “Exclusão de dados” e anexe o número do pedido do recibo da loja (App Store / Google Play) ou seu ID do cliente (a mensagem enviada pelas configurações já o inclui) para que possamos encontrar seu registro (ele não contém nome nem conta). Vamos apagá-lo em até
             30 dias e confirmar por e-mail. A assinatura em si continua na sua loja, e o acesso Premium
             pode ser recuperado com “Restaurar compras” na tela de assinatura.
+          </p>
+          <p>
+            Você pode pedir que apaguemos os dados das estatísticas: escreva para
+            <a href="mailto:arcanum.tarot@icloud.com">arcanum.tarot@icloud.com</a> com o assunto
+            “Exclusão de dados” e informe seu “ID de estatísticas” (a mensagem enviada pelas
+            configurações já o inclui enquanto as estatísticas estiverem ativadas). Vamos apagar o
+            perfil e todos os seus eventos em até 30 dias e confirmar por e-mail. O número serve
+            para encontrar o registro: ele é redefinido ao desativar as estatísticas, então, quando você as desativa nas configurações, o app sugere que você nos escreva com o seu “ID de estatísticas” antes de redefinir o número.
           </p>
 
           <h2>9. Mudanças nesta política</h2>
