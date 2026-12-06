@@ -1,82 +1,74 @@
 <!doctype html>
-<html lang="ru">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Arcanum</title>
-    <link rel="stylesheet" href="style.css" />
+    <title>Arcanum — Learn Tarot · Арканум — обучение таро</title>
+    <meta name="description" content="Arcanum (Арканум) is an Android app for learning tarot: a course and all 78 tarot card meanings. Choose your language: English, Русский, Español, Português." />
+    <meta name="theme-color" content="#0a0c1d" />
+    <link rel="canonical" href="https://sivyankof.github.io/arcanum/" />
+    <link rel="alternate" hreflang="ru" href="https://sivyankof.github.io/arcanum/ru/" />
+    <link rel="alternate" hreflang="en" href="https://sivyankof.github.io/arcanum/en/" />
+    <link rel="alternate" hreflang="es" href="https://sivyankof.github.io/arcanum/es/" />
+    <link rel="alternate" hreflang="pt" href="https://sivyankof.github.io/arcanum/pt/" />
+    <link rel="alternate" hreflang="x-default" href="https://sivyankof.github.io/arcanum/" />
+    <meta property="og:title" content="Arcanum — Learn Tarot · Арканум — обучение таро" />
+    <meta property="og:description" content="Arcanum (Арканум) is an Android app for learning tarot: a course and all 78 tarot card meanings. Choose your language: English, Русский, Español, Português." />
+    <meta property="og:url" content="https://sivyankof.github.io/arcanum/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://sivyankof.github.io/arcanum/img/icon.png" />
+    <link rel="icon" href="img/icon-64.png" />
+    <link rel="stylesheet" href="app.css" />
+    <script>
+      // Сразу ведём на язык посетителя: сохранённый выбор, иначе язык браузера, иначе английский.
+      // Адрес с ?choose показывает список языков и ничего не переадресует.
+      (function () {
+        var langs = ["ru", "en", "es", "pt"];
+        if (location.search.indexOf('choose') !== -1) return;
+        var lang = null;
+        try { lang = localStorage.getItem('arcanum-lang'); } catch (e) {}
+        if (langs.indexOf(lang) === -1) lang = (navigator.language || '').slice(0, 2).toLowerCase();
+        if (langs.indexOf(lang) === -1) lang = 'en';
+        location.replace(lang + '/');
+      })();
+    </script>
   </head>
   <body>
-    <!-- Шапка одинаковая на всех четырёх страницах сайта -->
     <header class="site-header">
       <div class="wrap">
-        <a class="brand" href="index.html">Arcanum</a>
-        <nav class="lang-switch" aria-label="Language switch">
-          <a href="?lang=ru" data-lang-link="ru">RU</a>
-          <a href="?lang=en" data-lang-link="en">EN</a>
-          <a href="?lang=es" data-lang-link="es">ES</a>
-          <a href="?lang=pt" data-lang-link="pt">PT</a>
-        </nav>
+        <a class="brand" href="./?choose"><img src="img/icon-64.png" alt="" width="30" height="30" />Arcanum</a>
+        <a class="play-button small" href="https://play.google.com/store/apps/details?id=app.arcanum.tarot&amp;hl=en&amp;referrer=utm_source%3Dsite%26utm_medium%3Droot" rel="noopener">Google Play</a>
       </div>
     </header>
 
     <main>
       <div class="wrap">
-        <!-- Без lang.js видны подряд все четыре секции — это ожидаемо -->
-        <section data-lang="ru" lang="ru">
-          <h1>Arcanum</h1>
-          <p>Arcanum — приложение для изучения таро.</p>
-          <footer class="page-footer">
-            <div class="footer-links">
-              <a href="privacy.html">Политика конфиденциальности</a>
-              <a href="terms.html">Условия использования</a>
-              <a href="support.html">Поддержка</a>
-            </div>
-            <p><a href="mailto:arcanum.tarot@icloud.com">arcanum.tarot@icloud.com</a></p>
-          </footer>
-        </section>
-
-        <section data-lang="en" lang="en">
-          <h1>Arcanum</h1>
-          <p>Arcanum — an app for learning tarot.</p>
-          <footer class="page-footer">
-            <div class="footer-links">
-              <a href="privacy.html">Privacy Policy</a>
-              <a href="terms.html">Terms of Use</a>
-              <a href="support.html">Support</a>
-            </div>
-            <p><a href="mailto:arcanum.tarot@icloud.com">arcanum.tarot@icloud.com</a></p>
-          </footer>
-        </section>
-
-        <section data-lang="es" lang="es">
-          <h1>Arcanum</h1>
-          <p>Arcanum — una app para aprender tarot.</p>
-          <footer class="page-footer">
-            <div class="footer-links">
-              <a href="privacy.html">Política de privacidad</a>
-              <a href="terms.html">Términos de uso</a>
-              <a href="support.html">Soporte</a>
-            </div>
-            <p><a href="mailto:arcanum.tarot@icloud.com">arcanum.tarot@icloud.com</a></p>
-          </footer>
-        </section>
-
-        <section data-lang="pt" lang="pt">
-          <h1>Arcanum</h1>
-          <p>Arcanum — um app para aprender tarô.</p>
-          <footer class="page-footer">
-            <div class="footer-links">
-              <a href="privacy.html">Política de privacidade</a>
-              <a href="terms.html">Termos de uso</a>
-              <a href="support.html">Suporte</a>
-            </div>
-            <p><a href="mailto:arcanum.tarot@icloud.com">arcanum.tarot@icloud.com</a></p>
-          </footer>
-        </section>
+        <span class="eyebrow">Android app</span>
+        <h1>Arcanum — choose your language</h1>
+        <p class="lead">A tarot course and the meanings of all 78 cards, in four languages.</p>
+        <ul class="lang-list">
+          <li><a href="ru/" hreflang="ru" lang="ru" data-pick="ru"><b>Русский</b>Арканум — обучение таро</a></li>
+          <li><a href="en/" hreflang="en" lang="en" data-pick="en"><b>English</b>Arcanum — Learn Tarot</a></li>
+          <li><a href="es/" hreflang="es" lang="es" data-pick="es"><b>Español</b>Arcanum — Aprende Tarot</a></li>
+          <li><a href="pt/" hreflang="pt" lang="pt" data-pick="pt"><b>Português</b>Arcanum — Aprenda a Ler Tarô</a></li>
+        </ul>
+        <script>
+          // Ручной выбор запоминаем, чтобы в следующий раз открыть тот же язык
+          document.querySelectorAll('[data-pick]').forEach(function (a) {
+            a.addEventListener('click', function () {
+              try { localStorage.setItem('arcanum-lang', a.getAttribute('data-pick')); } catch (e) {}
+            });
+          });
+        </script>
+        <footer class="page-footer">
+          <div class="footer-links">
+            <a href="privacy.html">Privacy Policy</a>
+            <a href="terms.html">Terms of Use</a>
+            <a href="support.html">Support</a>
+          </div>
+          <p><a href="mailto:arcanum.tarot@icloud.com">arcanum.tarot@icloud.com</a></p>
+        </footer>
       </div>
     </main>
-
-    <script src="lang.js"></script>
   </body>
 </html>
