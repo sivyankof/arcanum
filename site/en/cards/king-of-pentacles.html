@@ -21,15 +21,21 @@
     <meta name="twitter:card" content="summary" />
     <link rel="icon" href="../../img/icon-64.png" />
     <link rel="preload" href="../../fonts/cormorant-600.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="../../fonts/manrope-400.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="../../fonts/manrope-700.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="../../app.css" />
+    <script src="../../site.js" defer></script>
     <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "King of Pentacles — Tarot Card Meaning", "description": "King of Pentacles tarot card meaning: upright and reversed, love, career, money, health, card of the day. Keywords: wealth, business acumen, reliability, generosity.", "inLanguage": "en", "image": "https://sivyankof.github.io/arcanum/img/cards/king-of-pentacles.jpg", "mainEntityOfPage": "https://sivyankof.github.io/arcanum/en/cards/king-of-pentacles.html", "keywords": "wealth, business acumen, reliability, generosity", "datePublished": "2026-12-06", "dateModified": "2026-12-06", "author": {"@type": "Organization", "name": "Arcanum", "url": "https://sivyankof.github.io/arcanum/en/"}, "publisher": {"@type": "Organization", "name": "Arcanum", "logo": {"@type": "ImageObject", "url": "https://sivyankof.github.io/arcanum/img/icon.png"}}}</script>
     <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://sivyankof.github.io/arcanum/en/"}, {"@type": "ListItem", "position": 2, "name": "Tarot Card Meanings", "item": "https://sivyankof.github.io/arcanum/en/cards/"}, {"@type": "ListItem", "position": 3, "name": "King of Pentacles", "item": "https://sivyankof.github.io/arcanum/en/cards/king-of-pentacles.html"}]}</script>
   </head>
-  <body>
+  <body data-lang="en">
     <header class="site-header">
       <div class="wrap">
         <a class="brand" href="../../en/"><img src="../../img/icon-64.png" alt="" width="30" height="30" />Arcanum</a>
-        <a class="nav-link" href="../../en/cards/">Card meanings</a>
+        <nav class="site-nav">
+          <a class="nav-link" href="../../en/card-of-the-day/">Card of the day</a>
+          <a class="nav-link" href="../../en/cards/">Card meanings</a>
+        </nav>
         <nav class="lang-switch" aria-label="Language">
           <a href="../../ru/cards/king-of-pentacles.html" hreflang="ru" lang="ru">RU</a>
           <a href="../../en/cards/king-of-pentacles.html" hreflang="en" lang="en" class="active" aria-current="page">EN</a>
@@ -43,13 +49,14 @@
     <main>
       <div class="wrap">
         <p class="crumbs"><a href="../">Home</a> › <a href="./">Tarot Card Meanings</a> › <a href="./#pentacles">Minor Arcana · Pentacles</a></p>
-        <article class="card-layout">
+        <article class="card-layout" data-slug="king-of-pentacles">
           <header class="card-head">
             <h1>King of Pentacles — Tarot Card Meaning</h1>
             <p class="lead">What the King of Pentacles tarot card means: upright and reversed, in love, work, money and health, as a card of the day, and the symbols in the picture.</p>
           </header>
           <aside class="card-side">
             <img class="card-image" src="../../img/cards/king-of-pentacles.jpg" alt="King of Pentacles tarot card, Rider-Waite deck" width="400" height="688" fetchpriority="high" />
+            <button type="button" class="ghost flip" data-flip data-a="Reverse the card" data-b="Turn it upright" hidden>Reverse the card</button>
             <ul class="chips" aria-label="Keywords">
               <li>wealth</li>
               <li>business acumen</li>
@@ -99,16 +106,17 @@
             </section>
             <h2>Related cards</h2>
             <ul class="card-grid related">
-            <li><a href="king-of-wands.html"><img src="../../img/thumbs/king-of-wands.webp" alt="King of Wands tarot card, Rider-Waite deck" width="120" height="207" loading="lazy" /><span>King of Wands</span></a></li>
-            <li><a href="king-of-cups.html"><img src="../../img/thumbs/king-of-cups.webp" alt="King of Cups tarot card, Rider-Waite deck" width="120" height="207" loading="lazy" /><span>King of Cups</span></a></li>
-            <li><a href="king-of-swords.html"><img src="../../img/thumbs/king-of-swords.webp" alt="King of Swords tarot card, Rider-Waite deck" width="120" height="207" loading="lazy" /><span>King of Swords</span></a></li>
+            <li><a href="king-of-wands.html" data-s="king-of-wands"><img src="../../img/thumbs/king-of-wands.webp" alt="King of Wands tarot card, Rider-Waite deck" width="120" height="207" loading="lazy" /><span>King of Wands</span></a></li>
+            <li><a href="king-of-cups.html" data-s="king-of-cups"><img src="../../img/thumbs/king-of-cups.webp" alt="King of Cups tarot card, Rider-Waite deck" width="120" height="207" loading="lazy" /><span>King of Cups</span></a></li>
+            <li><a href="king-of-swords.html" data-s="king-of-swords"><img src="../../img/thumbs/king-of-swords.webp" alt="King of Swords tarot card, Rider-Waite deck" width="120" height="207" loading="lazy" /><span>King of Swords</span></a></li>
             </ul>
-            <nav class="prev-next"><a href="queen-of-pentacles.html" rel="prev">← Queen of Pentacles</a><a href="the-fool.html" rel="next">The Fool →</a></nav>
+            <nav class="prev-next"><a href="queen-of-pentacles.html" rel="prev">← Queen of Pentacles</a><a href="./" data-random="" class="random">✦ Random card</a><a href="the-fool.html" rel="next">The Fool →</a></nav>
           </div>
         </article>
         <footer class="page-footer">
           <div class="footer-links">
             <a href="../../en/">Home</a>
+            <a href="../../en/card-of-the-day/">Tarot card of the day</a>
             <a href="../../en/cards/">All 78 tarot card meanings</a>
             <a href="../../privacy.html?lang=en">Privacy Policy</a>
             <a href="../../terms.html?lang=en">Terms of Use</a>
@@ -119,5 +127,10 @@
         </footer>
       </div>
     </main>
+    <aside class="app-bar" data-bar hidden>
+      <span>Learn tarot in the Arcanum app</span>
+      <a class="play-button small" href="https://play.google.com/store/apps/details?id=app.arcanum.tarot&amp;hl=en&amp;referrer=utm_source%3Dsite%26utm_medium%3Dbar" rel="noopener">Get the app</a>
+      <button type="button" aria-label="Close">×</button>
+    </aside>
   </body>
 </html>

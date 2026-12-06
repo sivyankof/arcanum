@@ -21,15 +21,21 @@
     <meta name="twitter:card" content="summary" />
     <link rel="icon" href="../../img/icon-64.png" />
     <link rel="preload" href="../../fonts/cormorant-600.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="../../fonts/manrope-400.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="../../fonts/manrope-700.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="../../app.css" />
+    <script src="../../site.js" defer></script>
     <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Десятка Жезлов — значение карты таро", "description": "Десятка Жезлов — значение карты таро: прямое и перевёрнутое, любовь, работа, финансы, здоровье, карта дня. Ключевые слова: ноша, перегрузка, ответственность, финальный рывок.", "inLanguage": "ru", "image": "https://sivyankof.github.io/arcanum/img/cards/ten-of-wands.jpg", "mainEntityOfPage": "https://sivyankof.github.io/arcanum/ru/cards/ten-of-wands.html", "keywords": "ноша, перегрузка, ответственность, финальный рывок", "datePublished": "2026-12-06", "dateModified": "2026-12-06", "author": {"@type": "Organization", "name": "Arcanum", "url": "https://sivyankof.github.io/arcanum/ru/"}, "publisher": {"@type": "Organization", "name": "Arcanum", "logo": {"@type": "ImageObject", "url": "https://sivyankof.github.io/arcanum/img/icon.png"}}}</script>
     <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://sivyankof.github.io/arcanum/ru/"}, {"@type": "ListItem", "position": 2, "name": "Значения карт таро", "item": "https://sivyankof.github.io/arcanum/ru/cards/"}, {"@type": "ListItem", "position": 3, "name": "Десятка Жезлов", "item": "https://sivyankof.github.io/arcanum/ru/cards/ten-of-wands.html"}]}</script>
   </head>
-  <body>
+  <body data-lang="ru">
     <header class="site-header">
       <div class="wrap">
         <a class="brand" href="../../ru/"><img src="../../img/icon-64.png" alt="" width="30" height="30" />Арканум</a>
-        <a class="nav-link" href="../../ru/cards/">Значения карт</a>
+        <nav class="site-nav">
+          <a class="nav-link" href="../../ru/card-of-the-day/">Карта дня</a>
+          <a class="nav-link" href="../../ru/cards/">Значения карт</a>
+        </nav>
         <nav class="lang-switch" aria-label="Language">
           <a href="../../ru/cards/ten-of-wands.html" hreflang="ru" lang="ru" class="active" aria-current="page">RU</a>
           <a href="../../en/cards/ten-of-wands.html" hreflang="en" lang="en">EN</a>
@@ -43,13 +49,14 @@
     <main>
       <div class="wrap">
         <p class="crumbs"><a href="../">Главная</a> › <a href="./">Значения карт таро</a> › <a href="./#wands">Младший аркан · Жезлы</a></p>
-        <article class="card-layout">
+        <article class="card-layout" data-slug="ten-of-wands">
           <header class="card-head">
             <h1>Десятка Жезлов — значение карты таро</h1>
             <p class="lead">Толкование карты таро «Десятка Жезлов»: что она означает в прямом и перевёрнутом положении, в любви, работе, финансах и здоровье, как карта дня и какие символы на ней изображены.</p>
           </header>
           <aside class="card-side">
             <img class="card-image" src="../../img/cards/ten-of-wands.jpg" alt="Десятка Жезлов — карта таро, колода Райдера–Уэйта" width="400" height="688" fetchpriority="high" />
+            <button type="button" class="ghost flip" data-flip data-a="Перевернуть карту" data-b="Вернуть в прямое положение" hidden>Перевернуть карту</button>
             <ul class="chips" aria-label="Ключевые слова">
               <li>ноша</li>
               <li>перегрузка</li>
@@ -99,16 +106,17 @@
             </section>
             <h2>Похожие карты</h2>
             <ul class="card-grid related">
-            <li><a href="ten-of-cups.html"><img src="../../img/thumbs/ten-of-cups.webp" alt="Десятка Кубков — карта таро, колода Райдера–Уэйта" width="120" height="207" loading="lazy" /><span>Десятка Кубков</span></a></li>
-            <li><a href="ten-of-swords.html"><img src="../../img/thumbs/ten-of-swords.webp" alt="Десятка Мечей — карта таро, колода Райдера–Уэйта" width="120" height="207" loading="lazy" /><span>Десятка Мечей</span></a></li>
-            <li><a href="ten-of-pentacles.html"><img src="../../img/thumbs/ten-of-pentacles.webp" alt="Десятка Пентаклей — карта таро, колода Райдера–Уэйта" width="120" height="207" loading="lazy" /><span>Десятка Пентаклей</span></a></li>
+            <li><a href="ten-of-cups.html" data-s="ten-of-cups"><img src="../../img/thumbs/ten-of-cups.webp" alt="Десятка Кубков — карта таро, колода Райдера–Уэйта" width="120" height="207" loading="lazy" /><span>Десятка Кубков</span></a></li>
+            <li><a href="ten-of-swords.html" data-s="ten-of-swords"><img src="../../img/thumbs/ten-of-swords.webp" alt="Десятка Мечей — карта таро, колода Райдера–Уэйта" width="120" height="207" loading="lazy" /><span>Десятка Мечей</span></a></li>
+            <li><a href="ten-of-pentacles.html" data-s="ten-of-pentacles"><img src="../../img/thumbs/ten-of-pentacles.webp" alt="Десятка Пентаклей — карта таро, колода Райдера–Уэйта" width="120" height="207" loading="lazy" /><span>Десятка Пентаклей</span></a></li>
             </ul>
-            <nav class="prev-next"><a href="nine-of-wands.html" rel="prev">← Девятка Жезлов</a><a href="page-of-wands.html" rel="next">Паж Жезлов →</a></nav>
+            <nav class="prev-next"><a href="nine-of-wands.html" rel="prev">← Девятка Жезлов</a><a href="./" data-random="" class="random">✦ Случайная карта</a><a href="page-of-wands.html" rel="next">Паж Жезлов →</a></nav>
           </div>
         </article>
         <footer class="page-footer">
           <div class="footer-links">
             <a href="../../ru/">Главная</a>
+            <a href="../../ru/card-of-the-day/">Карта дня таро</a>
             <a href="../../ru/cards/">Значения всех 78 карт таро</a>
             <a href="../../privacy.html?lang=ru">Политика конфиденциальности</a>
             <a href="../../terms.html?lang=ru">Условия использования</a>
@@ -119,5 +127,10 @@
         </footer>
       </div>
     </main>
+    <aside class="app-bar" data-bar hidden>
+      <span>Учите таро в приложении Арканум</span>
+      <a class="play-button small" href="https://play.google.com/store/apps/details?id=app.arcanum.tarot&amp;hl=ru&amp;referrer=utm_source%3Dsite%26utm_medium%3Dbar" rel="noopener">Скачать</a>
+      <button type="button" aria-label="Закрыть">×</button>
+    </aside>
   </body>
 </html>

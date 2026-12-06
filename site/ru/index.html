@@ -21,15 +21,21 @@
     <meta name="twitter:card" content="summary" />
     <link rel="icon" href="../img/icon-64.png" />
     <link rel="preload" href="../fonts/cormorant-600.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="../fonts/manrope-400.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="../fonts/manrope-700.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="../app.css" />
+    <script src="../site.js" defer></script>
     <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MobileApplication", "name": "Arcanum", "alternateName": ["Арканум", "Арканум — обучение таро"], "operatingSystem": "Android", "applicationCategory": "EducationalApplication", "description": "Арканум — приложение для изучения таро с нуля: курс из 32 уроков, значения всех 78 карт, арканы, расклады и тренажёр памяти. Без рекламы.", "inLanguage": ["ru", "en", "es", "pt"], "image": "https://sivyankof.github.io/arcanum/img/icon.png", "url": "https://sivyankof.github.io/arcanum/ru/", "installUrl": "https://play.google.com/store/apps/details?id=app.arcanum.tarot", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
     <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Это приложение для гадания на таро?", "acceptedAnswer": {"@type": "Answer", "text": "Нет. Арканум — не гадание онлайн и не генератор предсказаний, а обучение: курс, справочник значений и тренажёр. Вы учитесь понимать карты и делать расклады сами."}}, {"@type": "Question", "name": "Сколько карт в колоде таро и что такое арканы?", "acceptedAnswer": {"@type": "Answer", "text": "В колоде 78 карт. Аркан — это карта таро: 22 старших аркана (от Дурака до Мира) и 56 младших арканов четырёх мастей — жезлы, кубки, мечи и пентакли."}}, {"@type": "Question", "name": "Подойдёт ли приложение новичку?", "acceptedAnswer": {"@type": "Answer", "text": "Да. Курс таро для начинающих идёт с нуля: 32 коротких урока, после каждого — тест. Значения карт, включая перевёрнутые, всегда под рукой в справочнике."}}, {"@type": "Question", "name": "Приложение бесплатное?", "acceptedAnswer": {"@type": "Answer", "text": "Справочник 78 карт, карта дня, дневник и первые два модуля курса бесплатны навсегда. Подписка Premium открывает остальные модули, все расклады и тренажёр без ограничений."}}]}</script>
   </head>
-  <body>
+  <body data-lang="ru">
     <header class="site-header">
       <div class="wrap">
         <a class="brand" href="../ru/"><img src="../img/icon-64.png" alt="" width="30" height="30" />Арканум</a>
-        <a class="nav-link" href="../ru/cards/">Значения карт</a>
+        <nav class="site-nav">
+          <a class="nav-link" href="../ru/card-of-the-day/">Карта дня</a>
+          <a class="nav-link" href="../ru/cards/">Значения карт</a>
+        </nav>
         <nav class="lang-switch" aria-label="Language">
           <a href="../ru/" hreflang="ru" lang="ru" class="active" aria-current="page">RU</a>
           <a href="../en/" hreflang="en" lang="en">EN</a>
@@ -47,14 +53,51 @@
             <span class="eyebrow">Приложение для Android · обучение таро</span>
             <h1>Арканум — обучение таро</h1>
             <p class="lead">Приложение Arcanum учит читать карты таро с нуля — спокойно, по пять минут в день. Это курс таро для начинающих, а не гадальный автомат: вы разбираетесь, откуда берутся значения карт, и постепенно начинаете читать их сами.</p>
-            <a class="play-button" href="https://play.google.com/store/apps/details?id=app.arcanum.tarot&amp;hl=ru&amp;referrer=utm_source%3Dsite%26utm_medium%3Dhome" rel="noopener">Скачать в Google Play</a>
+            <p class="hero-actions"><a class="play-button" href="https://play.google.com/store/apps/details?id=app.arcanum.tarot&amp;hl=ru&amp;referrer=utm_source%3Dsite%26utm_medium%3Dhome" rel="noopener">Скачать в Google Play</a><a class="ghost" href="#day">Вытянуть карту дня</a></p>
             <p class="note">Бесплатно: карта дня, справочник 78 карт, дневник и первые два модуля курса.</p>
           </div>
           <div class="hero-art">
-            <img src="../img/shots/ru-1.jpg" alt="Главный экран Арканум: учебная панель и следующий урок" width="270" height="480" />
-            <img src="../img/shots/ru-2.jpg" alt="Курс таро в Арканум: модули и уроки" width="270" height="480" />
-            <img src="../img/shots/ru-3.jpg" alt="Страница карты в Арканум: значение и символика" width="270" height="480" />
+            <span class="sky"><span class="orbit o1"></span><span class="orbit o2"></span></span>
+            <img class="hero-card c1" src="../img/thumbs/the-star.webp" alt="" width="240" height="413" />
+            <img class="hero-card c2" src="../img/thumbs/the-moon.webp" alt="" width="240" height="413" />
+            <img class="hero-phone" src="../img/shots/ru-1.jpg" alt="Главный экран Арканум: учебная панель и следующий урок" width="270" height="480" fetchpriority="high" />
           </div>
+        </section>
+        <section class="block day" id="day" data-day data-deck="deck.json" data-cards="cards/" data-img="../img/" data-t="{&quot;result&quot;:&quot;Ваша карта дня — {name}&quot;,&quot;next&quot;:&quot;Новая карта через {h} ч {m} мин&quot;,&quot;streak&quot;:&quot;Дней подряд: {n}&quot;,&quot;share_text&quot;:&quot;Моя карта дня — {name}&quot;,&quot;copied&quot;:&quot;Ссылка скопирована&quot;}">
+          <div class="day-copy">
+            <span class="eyebrow">Карта дня</span>
+            <h2>Вытяните свою карту дня</h2>
+            <p class="day-intro">Перед вами три карты рубашкой вверх. Задержитесь на секунду, выберите одну и переверните её. Это ваша карта на сегодня, завтра колода перетасуется заново.</p>
+            <noscript><p class="note">Чтобы вытянуть карту, включите JavaScript — или откройте значения всех 78 карт. <a href="cards/">Значения всех 78 карт таро</a></p></noscript>
+            <div class="day-result" hidden aria-live="polite">
+              <h3 class="day-name"></h3>
+              <ul class="chips"></ul>
+              <p class="day-text"></p>
+              <p class="day-actions"><a class="text-link" data-more href="cards/">Полное значение карты →</a><button type="button" class="ghost" data-share>Поделиться</button></p>
+              <p class="note day-next"></p>
+              <p class="note">В приложении карта дня приходит каждое утро и сохраняется в дневник. <a href="https://play.google.com/store/apps/details?id=app.arcanum.tarot&amp;hl=ru&amp;referrer=utm_source%3Dsite%26utm_medium%3Dday" rel="noopener">Скачать в Google Play</a></p>
+            </div>
+          </div>
+          <div class="day-stage">
+            <button class="tcard" type="button" aria-label="Карта 1: перевернуть"><span class="tcard-in"><span class="tcard-back"></span><span class="tcard-face"></span></span></button>
+            <button class="tcard" type="button" aria-label="Карта 2: перевернуть"><span class="tcard-in"><span class="tcard-back"></span><span class="tcard-face"></span></span></button>
+            <button class="tcard" type="button" aria-label="Карта 3: перевернуть"><span class="tcard-in"><span class="tcard-back"></span><span class="tcard-face"></span></span></button>
+          </div>
+          <div class="week" hidden>
+            <p class="week-head"><b>Ваши карты за неделю</b><span class="day-streak"></span></p>
+            <ol></ol>
+          </div>
+        </section>
+        <section class="block">
+          <h2>Как устроено приложение</h2>
+          <ul class="shots">
+            <li><img src="../img/shots/ru-1.jpg" alt="Главный экран Арканум: учебная панель и следующий урок" width="270" height="480" loading="lazy" /><span>Учёба на каждый день</span></li>
+            <li><img src="../img/shots/ru-4.jpg" alt="Карта дня в приложении Арканум" width="270" height="480" loading="lazy" /><span>Карта дня и дневник</span></li>
+            <li><img src="../img/shots/ru-2.jpg" alt="Курс таро в Арканум: модули и уроки" width="270" height="480" loading="lazy" /><span>Курс из 32 уроков</span></li>
+            <li><img src="../img/shots/ru-3.jpg" alt="Страница карты в Арканум: значение и символика" width="270" height="480" loading="lazy" /><span>Справочник 78 карт</span></li>
+            <li><img src="../img/shots/ru-5.jpg" alt="Игра «Найди пару» в Арканум: карта и её ключевое слово" width="270" height="480" loading="lazy" /><span>Игры на память</span></li>
+            <li><img src="../img/shots/ru-6.jpg" alt="Расклад таро в Арканум: позиции и их значения" width="270" height="480" loading="lazy" /><span>Расклады с подсказками</span></li>
+          </ul>
         </section>
         <section class="block">
           <ul class="stats">
@@ -63,6 +106,33 @@
             <li><b>160</b>вопросов</li>
             <li><b>10</b>раскладов</li>
           </ul>
+        </section>
+        <section class="block panel quiz" data-quiz data-deck="deck.json" data-img="../img/" data-t="{&quot;q&quot;:&quot;Карта {i} из {n}&quot;,&quot;score&quot;:&quot;{n} из {m}&quot;,&quot;end&quot;:[&quot;Колода только знакомится с вами. Ещё раунд?&quot;,&quot;Хороший результат. Ещё немного, и колода ваша.&quot;,&quot;Вы узнаёте карты с первого взгляда!&quot;],&quot;best&quot;:&quot;Лучший результат: {n} из {m}&quot;}">
+          <div class="quiz-intro">
+            <div>
+              <span class="eyebrow">Мини-игра</span>
+              <h2>Угадай карту</h2>
+              <p>Пять карт, у каждой четыре варианта названия. Проверьте, сколько карт таро вы узнаёте по рисунку.</p>
+              <button type="button" class="play-button plain" data-start>Начать игру</button>
+              <p class="note quiz-best" hidden></p>
+            </div>
+            <div class="quiz-deco" aria-hidden="true"><img src="../img/thumbs/the-high-priestess.webp" alt="" width="120" height="207" loading="lazy" /><img src="../img/thumbs/the-sun.webp" alt="" width="120" height="207" loading="lazy" /><img src="../img/thumbs/the-magician.webp" alt="" width="120" height="207" loading="lazy" /></div>
+          </div>
+          <div class="quiz-play" hidden>
+            <div class="quiz-card"><img alt="" width="240" height="413" /></div>
+            <div class="quiz-side">
+              <span class="eyebrow quiz-step"></span>
+              <h3>Что это за карта?</h3>
+              <div class="quiz-opts"></div>
+              <p class="note quiz-kw" aria-live="polite"></p>
+            </div>
+          </div>
+          <div class="quiz-end" hidden>
+            <p class="quiz-score" aria-live="polite"></p>
+            <p class="quiz-msg"></p>
+            <button type="button" class="play-button plain" data-start>Сыграть ещё раз</button>
+            <p class="note">В приложении — 160 вопросов, игра «Найди пару» и тренажёр памяти. <a href="https://play.google.com/store/apps/details?id=app.arcanum.tarot&amp;hl=ru&amp;referrer=utm_source%3Dsite%26utm_medium%3Dquiz" rel="noopener">Скачать в Google Play</a></p>
+          </div>
         </section>
         <section class="block">
           <h2>Что внутри</h2>
@@ -81,28 +151,28 @@
             <a href="cards/">Все 78 карт →</a>
           </div>
           <ul class="card-grid">
-            <li><a href="cards/the-fool.html"><img src="../img/thumbs/the-fool.webp" alt="Дурак — карта таро, колода Райдера–Уэйта" width="120" height="207" loading="lazy" /><span>Дурак</span></a></li>
-            <li><a href="cards/the-magician.html"><img src="../img/thumbs/the-magician.webp" alt="Маг — карта таро, колода Райдера–Уэйта" width="120" height="207" loading="lazy" /><span>Маг</span></a></li>
-            <li><a href="cards/the-high-priestess.html"><img src="../img/thumbs/the-high-priestess.webp" alt="Верховная Жрица — карта таро, колода Райдера–Уэйта" width="120" height="207" loading="lazy" /><span>Верховная Жрица</span></a></li>
-            <li><a href="cards/the-empress.html"><img src="../img/thumbs/the-empress.webp" alt="Императрица — карта таро, колода Райдера–Уэйта" width="120" height="207" loading="lazy" /><span>Императрица</span></a></li>
-            <li><a href="cards/the-emperor.html"><img src="../img/thumbs/the-emperor.webp" alt="Император — карта таро, колода Райдера–Уэйта" width="120" height="207" loading="lazy" /><span>Император</span></a></li>
-            <li><a href="cards/the-hierophant.html"><img src="../img/thumbs/the-hierophant.webp" alt="Иерофант — карта таро, колода Райдера–Уэйта" width="120" height="207" loading="lazy" /><span>Иерофант</span></a></li>
-            <li><a href="cards/the-lovers.html"><img src="../img/thumbs/the-lovers.webp" alt="Влюблённые — карта таро, колода Райдера–Уэйта" width="120" height="207" loading="lazy" /><span>Влюблённые</span></a></li>
-            <li><a href="cards/the-chariot.html"><img src="../img/thumbs/the-chariot.webp" alt="Колесница — карта таро, колода Райдера–Уэйта" width="120" height="207" loading="lazy" /><span>Колесница</span></a></li>
-            <li><a href="cards/strength.html"><img src="../img/thumbs/strength.webp" alt="Сила — карта таро, колода Райдера–Уэйта" width="120" height="207" loading="lazy" /><span>Сила</span></a></li>
-            <li><a href="cards/the-hermit.html"><img src="../img/thumbs/the-hermit.webp" alt="Отшельник — карта таро, колода Райдера–Уэйта" width="120" height="207" loading="lazy" /><span>Отшельник</span></a></li>
-            <li><a href="cards/wheel-of-fortune.html"><img src="../img/thumbs/wheel-of-fortune.webp" alt="Колесо Фортуны — карта таро, колода Райдера–Уэйта" width="120" height="207" loading="lazy" /><span>Колесо Фортуны</span></a></li>
-            <li><a href="cards/justice.html"><img src="../img/thumbs/justice.webp" alt="Справедливость — карта таро, колода Райдера–Уэйта" width="120" height="207" loading="lazy" /><span>Справедливость</span></a></li>
-            <li><a href="cards/the-hanged-man.html"><img src="../img/thumbs/the-hanged-man.webp" alt="Повешенный — карта таро, колода Райдера–Уэйта" width="120" height="207" loading="lazy" /><span>Повешенный</span></a></li>
-            <li><a href="cards/death.html"><img src="../img/thumbs/death.webp" alt="Смерть — карта таро, колода Райдера–Уэйта" width="120" height="207" loading="lazy" /><span>Смерть</span></a></li>
-            <li><a href="cards/temperance.html"><img src="../img/thumbs/temperance.webp" alt="Умеренность — карта таро, колода Райдера–Уэйта" width="120" height="207" loading="lazy" /><span>Умеренность</span></a></li>
-            <li><a href="cards/the-devil.html"><img src="../img/thumbs/the-devil.webp" alt="Дьявол — карта таро, колода Райдера–Уэйта" width="120" height="207" loading="lazy" /><span>Дьявол</span></a></li>
-            <li><a href="cards/the-tower.html"><img src="../img/thumbs/the-tower.webp" alt="Башня — карта таро, колода Райдера–Уэйта" width="120" height="207" loading="lazy" /><span>Башня</span></a></li>
-            <li><a href="cards/the-star.html"><img src="../img/thumbs/the-star.webp" alt="Звезда — карта таро, колода Райдера–Уэйта" width="120" height="207" loading="lazy" /><span>Звезда</span></a></li>
-            <li><a href="cards/the-moon.html"><img src="../img/thumbs/the-moon.webp" alt="Луна — карта таро, колода Райдера–Уэйта" width="120" height="207" loading="lazy" /><span>Луна</span></a></li>
-            <li><a href="cards/the-sun.html"><img src="../img/thumbs/the-sun.webp" alt="Солнце — карта таро, колода Райдера–Уэйта" width="120" height="207" loading="lazy" /><span>Солнце</span></a></li>
-            <li><a href="cards/judgement.html"><img src="../img/thumbs/judgement.webp" alt="Суд — карта таро, колода Райдера–Уэйта" width="120" height="207" loading="lazy" /><span>Суд</span></a></li>
-            <li><a href="cards/the-world.html"><img src="../img/thumbs/the-world.webp" alt="Мир — карта таро, колода Райдера–Уэйта" width="120" height="207" loading="lazy" /><span>Мир</span></a></li>
+            <li><a href="cards/the-fool.html" data-s="the-fool"><img src="../img/thumbs/the-fool.webp" alt="Дурак — карта таро, колода Райдера–Уэйта" width="120" height="207" loading="lazy" /><span>Дурак</span></a></li>
+            <li><a href="cards/the-magician.html" data-s="the-magician"><img src="../img/thumbs/the-magician.webp" alt="Маг — карта таро, колода Райдера–Уэйта" width="120" height="207" loading="lazy" /><span>Маг</span></a></li>
+            <li><a href="cards/the-high-priestess.html" data-s="the-high-priestess"><img src="../img/thumbs/the-high-priestess.webp" alt="Верховная Жрица — карта таро, колода Райдера–Уэйта" width="120" height="207" loading="lazy" /><span>Верховная Жрица</span></a></li>
+            <li><a href="cards/the-empress.html" data-s="the-empress"><img src="../img/thumbs/the-empress.webp" alt="Императрица — карта таро, колода Райдера–Уэйта" width="120" height="207" loading="lazy" /><span>Императрица</span></a></li>
+            <li><a href="cards/the-emperor.html" data-s="the-emperor"><img src="../img/thumbs/the-emperor.webp" alt="Император — карта таро, колода Райдера–Уэйта" width="120" height="207" loading="lazy" /><span>Император</span></a></li>
+            <li><a href="cards/the-hierophant.html" data-s="the-hierophant"><img src="../img/thumbs/the-hierophant.webp" alt="Иерофант — карта таро, колода Райдера–Уэйта" width="120" height="207" loading="lazy" /><span>Иерофант</span></a></li>
+            <li><a href="cards/the-lovers.html" data-s="the-lovers"><img src="../img/thumbs/the-lovers.webp" alt="Влюблённые — карта таро, колода Райдера–Уэйта" width="120" height="207" loading="lazy" /><span>Влюблённые</span></a></li>
+            <li><a href="cards/the-chariot.html" data-s="the-chariot"><img src="../img/thumbs/the-chariot.webp" alt="Колесница — карта таро, колода Райдера–Уэйта" width="120" height="207" loading="lazy" /><span>Колесница</span></a></li>
+            <li><a href="cards/strength.html" data-s="strength"><img src="../img/thumbs/strength.webp" alt="Сила — карта таро, колода Райдера–Уэйта" width="120" height="207" loading="lazy" /><span>Сила</span></a></li>
+            <li><a href="cards/the-hermit.html" data-s="the-hermit"><img src="../img/thumbs/the-hermit.webp" alt="Отшельник — карта таро, колода Райдера–Уэйта" width="120" height="207" loading="lazy" /><span>Отшельник</span></a></li>
+            <li><a href="cards/wheel-of-fortune.html" data-s="wheel-of-fortune"><img src="../img/thumbs/wheel-of-fortune.webp" alt="Колесо Фортуны — карта таро, колода Райдера–Уэйта" width="120" height="207" loading="lazy" /><span>Колесо Фортуны</span></a></li>
+            <li><a href="cards/justice.html" data-s="justice"><img src="../img/thumbs/justice.webp" alt="Справедливость — карта таро, колода Райдера–Уэйта" width="120" height="207" loading="lazy" /><span>Справедливость</span></a></li>
+            <li><a href="cards/the-hanged-man.html" data-s="the-hanged-man"><img src="../img/thumbs/the-hanged-man.webp" alt="Повешенный — карта таро, колода Райдера–Уэйта" width="120" height="207" loading="lazy" /><span>Повешенный</span></a></li>
+            <li><a href="cards/death.html" data-s="death"><img src="../img/thumbs/death.webp" alt="Смерть — карта таро, колода Райдера–Уэйта" width="120" height="207" loading="lazy" /><span>Смерть</span></a></li>
+            <li><a href="cards/temperance.html" data-s="temperance"><img src="../img/thumbs/temperance.webp" alt="Умеренность — карта таро, колода Райдера–Уэйта" width="120" height="207" loading="lazy" /><span>Умеренность</span></a></li>
+            <li><a href="cards/the-devil.html" data-s="the-devil"><img src="../img/thumbs/the-devil.webp" alt="Дьявол — карта таро, колода Райдера–Уэйта" width="120" height="207" loading="lazy" /><span>Дьявол</span></a></li>
+            <li><a href="cards/the-tower.html" data-s="the-tower"><img src="../img/thumbs/the-tower.webp" alt="Башня — карта таро, колода Райдера–Уэйта" width="120" height="207" loading="lazy" /><span>Башня</span></a></li>
+            <li><a href="cards/the-star.html" data-s="the-star"><img src="../img/thumbs/the-star.webp" alt="Звезда — карта таро, колода Райдера–Уэйта" width="120" height="207" loading="lazy" /><span>Звезда</span></a></li>
+            <li><a href="cards/the-moon.html" data-s="the-moon"><img src="../img/thumbs/the-moon.webp" alt="Луна — карта таро, колода Райдера–Уэйта" width="120" height="207" loading="lazy" /><span>Луна</span></a></li>
+            <li><a href="cards/the-sun.html" data-s="the-sun"><img src="../img/thumbs/the-sun.webp" alt="Солнце — карта таро, колода Райдера–Уэйта" width="120" height="207" loading="lazy" /><span>Солнце</span></a></li>
+            <li><a href="cards/judgement.html" data-s="judgement"><img src="../img/thumbs/judgement.webp" alt="Суд — карта таро, колода Райдера–Уэйта" width="120" height="207" loading="lazy" /><span>Суд</span></a></li>
+            <li><a href="cards/the-world.html" data-s="the-world"><img src="../img/thumbs/the-world.webp" alt="Мир — карта таро, колода Райдера–Уэйта" width="120" height="207" loading="lazy" /><span>Мир</span></a></li>
           </ul>
         </section>
         <section class="block faq">
@@ -124,6 +194,7 @@
         <footer class="page-footer">
           <div class="footer-links">
             <a href="../ru/">Главная</a>
+            <a href="../ru/card-of-the-day/">Карта дня таро</a>
             <a href="../ru/cards/">Значения всех 78 карт таро</a>
             <a href="../privacy.html?lang=ru">Политика конфиденциальности</a>
             <a href="../terms.html?lang=ru">Условия использования</a>
@@ -134,5 +205,10 @@
         </footer>
       </div>
     </main>
+    <aside class="app-bar" data-bar hidden>
+      <span>Учите таро в приложении Арканум</span>
+      <a class="play-button small" href="https://play.google.com/store/apps/details?id=app.arcanum.tarot&amp;hl=ru&amp;referrer=utm_source%3Dsite%26utm_medium%3Dbar" rel="noopener">Скачать</a>
+      <button type="button" aria-label="Закрыть">×</button>
+    </aside>
   </body>
 </html>

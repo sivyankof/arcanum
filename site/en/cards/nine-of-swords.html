@@ -21,15 +21,21 @@
     <meta name="twitter:card" content="summary" />
     <link rel="icon" href="../../img/icon-64.png" />
     <link rel="preload" href="../../fonts/cormorant-600.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="../../fonts/manrope-400.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="../../fonts/manrope-700.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="../../app.css" />
+    <script src="../../site.js" defer></script>
     <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Nine of Swords — Tarot Card Meaning", "description": "Nine of Swords tarot card meaning: upright and reversed, love, career, money, health, card of the day. Keywords: anxiety, night thoughts, self-blame, fear.", "inLanguage": "en", "image": "https://sivyankof.github.io/arcanum/img/cards/nine-of-swords.jpg", "mainEntityOfPage": "https://sivyankof.github.io/arcanum/en/cards/nine-of-swords.html", "keywords": "anxiety, night thoughts, self-blame, fear", "datePublished": "2026-12-06", "dateModified": "2026-12-06", "author": {"@type": "Organization", "name": "Arcanum", "url": "https://sivyankof.github.io/arcanum/en/"}, "publisher": {"@type": "Organization", "name": "Arcanum", "logo": {"@type": "ImageObject", "url": "https://sivyankof.github.io/arcanum/img/icon.png"}}}</script>
     <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://sivyankof.github.io/arcanum/en/"}, {"@type": "ListItem", "position": 2, "name": "Tarot Card Meanings", "item": "https://sivyankof.github.io/arcanum/en/cards/"}, {"@type": "ListItem", "position": 3, "name": "Nine of Swords", "item": "https://sivyankof.github.io/arcanum/en/cards/nine-of-swords.html"}]}</script>
   </head>
-  <body>
+  <body data-lang="en">
     <header class="site-header">
       <div class="wrap">
         <a class="brand" href="../../en/"><img src="../../img/icon-64.png" alt="" width="30" height="30" />Arcanum</a>
-        <a class="nav-link" href="../../en/cards/">Card meanings</a>
+        <nav class="site-nav">
+          <a class="nav-link" href="../../en/card-of-the-day/">Card of the day</a>
+          <a class="nav-link" href="../../en/cards/">Card meanings</a>
+        </nav>
         <nav class="lang-switch" aria-label="Language">
           <a href="../../ru/cards/nine-of-swords.html" hreflang="ru" lang="ru">RU</a>
           <a href="../../en/cards/nine-of-swords.html" hreflang="en" lang="en" class="active" aria-current="page">EN</a>
@@ -43,13 +49,14 @@
     <main>
       <div class="wrap">
         <p class="crumbs"><a href="../">Home</a> › <a href="./">Tarot Card Meanings</a> › <a href="./#swords">Minor Arcana · Swords</a></p>
-        <article class="card-layout">
+        <article class="card-layout" data-slug="nine-of-swords">
           <header class="card-head">
             <h1>Nine of Swords — Tarot Card Meaning</h1>
             <p class="lead">What the Nine of Swords tarot card means: upright and reversed, in love, work, money and health, as a card of the day, and the symbols in the picture.</p>
           </header>
           <aside class="card-side">
             <img class="card-image" src="../../img/cards/nine-of-swords.jpg" alt="Nine of Swords tarot card, Rider-Waite deck" width="400" height="688" fetchpriority="high" />
+            <button type="button" class="ghost flip" data-flip data-a="Reverse the card" data-b="Turn it upright" hidden>Reverse the card</button>
             <ul class="chips" aria-label="Keywords">
               <li>anxiety</li>
               <li>night thoughts</li>
@@ -99,16 +106,17 @@
             </section>
             <h2>Related cards</h2>
             <ul class="card-grid related">
-            <li><a href="nine-of-wands.html"><img src="../../img/thumbs/nine-of-wands.webp" alt="Nine of Wands tarot card, Rider-Waite deck" width="120" height="207" loading="lazy" /><span>Nine of Wands</span></a></li>
-            <li><a href="nine-of-cups.html"><img src="../../img/thumbs/nine-of-cups.webp" alt="Nine of Cups tarot card, Rider-Waite deck" width="120" height="207" loading="lazy" /><span>Nine of Cups</span></a></li>
-            <li><a href="nine-of-pentacles.html"><img src="../../img/thumbs/nine-of-pentacles.webp" alt="Nine of Pentacles tarot card, Rider-Waite deck" width="120" height="207" loading="lazy" /><span>Nine of Pentacles</span></a></li>
+            <li><a href="nine-of-wands.html" data-s="nine-of-wands"><img src="../../img/thumbs/nine-of-wands.webp" alt="Nine of Wands tarot card, Rider-Waite deck" width="120" height="207" loading="lazy" /><span>Nine of Wands</span></a></li>
+            <li><a href="nine-of-cups.html" data-s="nine-of-cups"><img src="../../img/thumbs/nine-of-cups.webp" alt="Nine of Cups tarot card, Rider-Waite deck" width="120" height="207" loading="lazy" /><span>Nine of Cups</span></a></li>
+            <li><a href="nine-of-pentacles.html" data-s="nine-of-pentacles"><img src="../../img/thumbs/nine-of-pentacles.webp" alt="Nine of Pentacles tarot card, Rider-Waite deck" width="120" height="207" loading="lazy" /><span>Nine of Pentacles</span></a></li>
             </ul>
-            <nav class="prev-next"><a href="eight-of-swords.html" rel="prev">← Eight of Swords</a><a href="ten-of-swords.html" rel="next">Ten of Swords →</a></nav>
+            <nav class="prev-next"><a href="eight-of-swords.html" rel="prev">← Eight of Swords</a><a href="./" data-random="" class="random">✦ Random card</a><a href="ten-of-swords.html" rel="next">Ten of Swords →</a></nav>
           </div>
         </article>
         <footer class="page-footer">
           <div class="footer-links">
             <a href="../../en/">Home</a>
+            <a href="../../en/card-of-the-day/">Tarot card of the day</a>
             <a href="../../en/cards/">All 78 tarot card meanings</a>
             <a href="../../privacy.html?lang=en">Privacy Policy</a>
             <a href="../../terms.html?lang=en">Terms of Use</a>
@@ -119,5 +127,10 @@
         </footer>
       </div>
     </main>
+    <aside class="app-bar" data-bar hidden>
+      <span>Learn tarot in the Arcanum app</span>
+      <a class="play-button small" href="https://play.google.com/store/apps/details?id=app.arcanum.tarot&amp;hl=en&amp;referrer=utm_source%3Dsite%26utm_medium%3Dbar" rel="noopener">Get the app</a>
+      <button type="button" aria-label="Close">×</button>
+    </aside>
   </body>
 </html>

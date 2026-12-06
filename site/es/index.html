@@ -21,15 +21,21 @@
     <meta name="twitter:card" content="summary" />
     <link rel="icon" href="../img/icon-64.png" />
     <link rel="preload" href="../fonts/cormorant-600.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="../fonts/manrope-400.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="../fonts/manrope-700.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="../app.css" />
+    <script src="../site.js" defer></script>
     <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MobileApplication", "name": "Arcanum", "alternateName": ["Арканум", "Arcanum — Aprende Tarot"], "operatingSystem": "Android", "applicationCategory": "EducationalApplication", "description": "Arcanum es una app para aprender tarot desde cero: curso de 32 lecciones, significado de las 78 cartas, tiradas y entrenador de memoria.", "inLanguage": ["ru", "en", "es", "pt"], "image": "https://sivyankof.github.io/arcanum/img/icon.png", "url": "https://sivyankof.github.io/arcanum/es/", "installUrl": "https://play.google.com/store/apps/details?id=app.arcanum.tarot", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
     <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Es una app de tiradas o de adivinación?", "acceptedAnswer": {"@type": "Answer", "text": "No. Arcanum no es una tirada de tarot en línea ni genera lecturas por ti. Es una forma de aprender: curso, guía de significados y entrenador, para que leas las cartas por tu cuenta."}}, {"@type": "Question", "name": "¿Cuántas cartas tiene el tarot y qué son los arcanos?", "acceptedAnswer": {"@type": "Answer", "text": "La baraja tiene 78 cartas. Un arcano es una carta del tarot: 22 arcanos mayores (de El Loco a El Mundo) y 56 arcanos menores en cuatro palos: bastos, copas, espadas y oros."}}, {"@type": "Question", "name": "¿Sirve para principiantes?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. El curso de tarot para principiantes empieza desde cero: 32 lecciones cortas, cada una con su prueba. Los significados, también los invertidos, están siempre a mano en la guía."}}, {"@type": "Question", "name": "¿La app es gratis?", "acceptedAnswer": {"@type": "Answer", "text": "La guía de las 78 cartas, la carta del día, el diario y los dos primeros módulos del curso son gratis para siempre. Premium desbloquea los demás módulos, todas las tiradas y el entrenador sin límites."}}]}</script>
   </head>
-  <body>
+  <body data-lang="es">
     <header class="site-header">
       <div class="wrap">
         <a class="brand" href="../es/"><img src="../img/icon-64.png" alt="" width="30" height="30" />Arcanum</a>
-        <a class="nav-link" href="../es/cards/">Significado de las cartas</a>
+        <nav class="site-nav">
+          <a class="nav-link" href="../es/card-of-the-day/">Carta del día</a>
+          <a class="nav-link" href="../es/cards/">Significado de las cartas</a>
+        </nav>
         <nav class="lang-switch" aria-label="Language">
           <a href="../ru/" hreflang="ru" lang="ru">RU</a>
           <a href="../en/" hreflang="en" lang="en">EN</a>
@@ -47,14 +53,51 @@
             <span class="eyebrow">App para Android · aprende tarot</span>
             <h1>Arcanum — Aprende Tarot</h1>
             <p class="lead">Arcanum te enseña a leer las cartas del tarot desde cero: con calma, cinco minutos al día. Aquí no hay una bola de cristal, hay un curso de tarot para principiantes: entiendes de dónde salen los significados de las cartas y, poco a poco, empiezas a leerlas por tu cuenta.</p>
-            <a class="play-button" href="https://play.google.com/store/apps/details?id=app.arcanum.tarot&amp;hl=es&amp;referrer=utm_source%3Dsite%26utm_medium%3Dhome" rel="noopener">Descargar en Google Play</a>
+            <p class="hero-actions"><a class="play-button" href="https://play.google.com/store/apps/details?id=app.arcanum.tarot&amp;hl=es&amp;referrer=utm_source%3Dsite%26utm_medium%3Dhome" rel="noopener">Descargar en Google Play</a><a class="ghost" href="#day">Sacar la carta del día</a></p>
             <p class="note">Gratis: la carta del día, la guía de las 78 cartas, el diario y los dos primeros módulos del curso.</p>
           </div>
           <div class="hero-art">
-            <img src="../img/shots/es-1.jpg" alt="Pantalla principal de Arcanum: panel de aprendizaje y próxima lección" width="270" height="480" />
-            <img src="../img/shots/es-2.jpg" alt="Curso de tarot en Arcanum: módulos y lecciones" width="270" height="480" />
-            <img src="../img/shots/es-3.jpg" alt="Página de una carta en Arcanum: significado y simbolismo" width="270" height="480" />
+            <span class="sky"><span class="orbit o1"></span><span class="orbit o2"></span></span>
+            <img class="hero-card c1" src="../img/thumbs/the-star.webp" alt="" width="240" height="413" />
+            <img class="hero-card c2" src="../img/thumbs/the-moon.webp" alt="" width="240" height="413" />
+            <img class="hero-phone" src="../img/shots/es-1.jpg" alt="Pantalla principal de Arcanum: panel de aprendizaje y próxima lección" width="270" height="480" fetchpriority="high" />
           </div>
+        </section>
+        <section class="block day" id="day" data-day data-deck="deck.json" data-cards="cards/" data-img="../img/" data-t="{&quot;result&quot;:&quot;Tu carta del día es {name}&quot;,&quot;next&quot;:&quot;Nueva carta en {h} h {m} min&quot;,&quot;streak&quot;:&quot;Días seguidos: {n}&quot;,&quot;share_text&quot;:&quot;Mi carta del día es {name}&quot;,&quot;copied&quot;:&quot;Enlace copiado&quot;}">
+          <div class="day-copy">
+            <span class="eyebrow">Carta del día</span>
+            <h2>Saca tu carta del día</h2>
+            <p class="day-intro">Hay tres cartas boca abajo. Respira un momento, elige una y dale la vuelta. Es tu carta de hoy; mañana la baraja se mezcla de nuevo.</p>
+            <noscript><p class="note">Activa JavaScript para sacar una carta, o consulta el significado de las 78 cartas. <a href="cards/">Significado de las 78 cartas del tarot</a></p></noscript>
+            <div class="day-result" hidden aria-live="polite">
+              <h3 class="day-name"></h3>
+              <ul class="chips"></ul>
+              <p class="day-text"></p>
+              <p class="day-actions"><a class="text-link" data-more href="cards/">Significado completo de la carta →</a><button type="button" class="ghost" data-share>Compartir</button></p>
+              <p class="note day-next"></p>
+              <p class="note">En la app, la carta del día llega cada mañana y se guarda en tu diario. <a href="https://play.google.com/store/apps/details?id=app.arcanum.tarot&amp;hl=es&amp;referrer=utm_source%3Dsite%26utm_medium%3Dday" rel="noopener">Descargar en Google Play</a></p>
+            </div>
+          </div>
+          <div class="day-stage">
+            <button class="tcard" type="button" aria-label="Carta 1: dar la vuelta"><span class="tcard-in"><span class="tcard-back"></span><span class="tcard-face"></span></span></button>
+            <button class="tcard" type="button" aria-label="Carta 2: dar la vuelta"><span class="tcard-in"><span class="tcard-back"></span><span class="tcard-face"></span></span></button>
+            <button class="tcard" type="button" aria-label="Carta 3: dar la vuelta"><span class="tcard-in"><span class="tcard-back"></span><span class="tcard-face"></span></span></button>
+          </div>
+          <div class="week" hidden>
+            <p class="week-head"><b>Tus cartas de la semana</b><span class="day-streak"></span></p>
+            <ol></ol>
+          </div>
+        </section>
+        <section class="block">
+          <h2>Así es la app por dentro</h2>
+          <ul class="shots">
+            <li><img src="../img/shots/es-1.jpg" alt="Pantalla principal de Arcanum: panel de aprendizaje y próxima lección" width="270" height="480" loading="lazy" /><span>Estudio diario</span></li>
+            <li><img src="../img/shots/es-4.jpg" alt="Carta del día en la app Arcanum" width="270" height="480" loading="lazy" /><span>Carta del día y diario</span></li>
+            <li><img src="../img/shots/es-2.jpg" alt="Curso de tarot en Arcanum: módulos y lecciones" width="270" height="480" loading="lazy" /><span>Curso de 32 lecciones</span></li>
+            <li><img src="../img/shots/es-3.jpg" alt="Página de una carta en Arcanum: significado y simbolismo" width="270" height="480" loading="lazy" /><span>Las 78 cartas</span></li>
+            <li><img src="../img/shots/es-5.jpg" alt="Juego Encuentra la Pareja en Arcanum: una carta y su palabra clave" width="270" height="480" loading="lazy" /><span>Juegos de memoria</span></li>
+            <li><img src="../img/shots/es-6.jpg" alt="Tirada de tarot en Arcanum: posiciones y sus significados" width="270" height="480" loading="lazy" /><span>Tiradas explicadas</span></li>
+          </ul>
         </section>
         <section class="block">
           <ul class="stats">
@@ -63,6 +106,33 @@
             <li><b>160</b>preguntas</li>
             <li><b>10</b>tiradas</li>
           </ul>
+        </section>
+        <section class="block panel quiz" data-quiz data-deck="deck.json" data-img="../img/" data-t="{&quot;q&quot;:&quot;Carta {i} de {n}&quot;,&quot;score&quot;:&quot;{n} de {m}&quot;,&quot;end&quot;:[&quot;La baraja apenas te está conociendo. ¿Otra ronda?&quot;,&quot;Buen resultado. Un poco más y la baraja es tuya.&quot;,&quot;¡Reconoces las cartas a primera vista!&quot;],&quot;best&quot;:&quot;Mejor resultado: {n} de {m}&quot;}">
+          <div class="quiz-intro">
+            <div>
+              <span class="eyebrow">Minijuego</span>
+              <h2>Adivina la carta</h2>
+              <p>Cinco cartas y cuatro nombres posibles para cada una. Comprueba cuántas cartas del tarot reconoces por el dibujo.</p>
+              <button type="button" class="play-button plain" data-start>Empezar a jugar</button>
+              <p class="note quiz-best" hidden></p>
+            </div>
+            <div class="quiz-deco" aria-hidden="true"><img src="../img/thumbs/the-high-priestess.webp" alt="" width="120" height="207" loading="lazy" /><img src="../img/thumbs/the-sun.webp" alt="" width="120" height="207" loading="lazy" /><img src="../img/thumbs/the-magician.webp" alt="" width="120" height="207" loading="lazy" /></div>
+          </div>
+          <div class="quiz-play" hidden>
+            <div class="quiz-card"><img alt="" width="240" height="413" /></div>
+            <div class="quiz-side">
+              <span class="eyebrow quiz-step"></span>
+              <h3>¿Qué carta es?</h3>
+              <div class="quiz-opts"></div>
+              <p class="note quiz-kw" aria-live="polite"></p>
+            </div>
+          </div>
+          <div class="quiz-end" hidden>
+            <p class="quiz-score" aria-live="polite"></p>
+            <p class="quiz-msg"></p>
+            <button type="button" class="play-button plain" data-start>Jugar otra vez</button>
+            <p class="note">En la app hay 160 preguntas, el juego Encuentra la Pareja y un entrenador de memoria. <a href="https://play.google.com/store/apps/details?id=app.arcanum.tarot&amp;hl=es&amp;referrer=utm_source%3Dsite%26utm_medium%3Dquiz" rel="noopener">Descargar en Google Play</a></p>
+          </div>
         </section>
         <section class="block">
           <h2>Qué incluye</h2>
@@ -81,28 +151,28 @@
             <a href="cards/">Las 78 cartas →</a>
           </div>
           <ul class="card-grid">
-            <li><a href="cards/the-fool.html"><img src="../img/thumbs/the-fool.webp" alt="El Loco, carta del tarot Rider-Waite" width="120" height="207" loading="lazy" /><span>El Loco</span></a></li>
-            <li><a href="cards/the-magician.html"><img src="../img/thumbs/the-magician.webp" alt="El Mago, carta del tarot Rider-Waite" width="120" height="207" loading="lazy" /><span>El Mago</span></a></li>
-            <li><a href="cards/the-high-priestess.html"><img src="../img/thumbs/the-high-priestess.webp" alt="La Suma Sacerdotisa, carta del tarot Rider-Waite" width="120" height="207" loading="lazy" /><span>La Suma Sacerdotisa</span></a></li>
-            <li><a href="cards/the-empress.html"><img src="../img/thumbs/the-empress.webp" alt="La Emperatriz, carta del tarot Rider-Waite" width="120" height="207" loading="lazy" /><span>La Emperatriz</span></a></li>
-            <li><a href="cards/the-emperor.html"><img src="../img/thumbs/the-emperor.webp" alt="El Emperador, carta del tarot Rider-Waite" width="120" height="207" loading="lazy" /><span>El Emperador</span></a></li>
-            <li><a href="cards/the-hierophant.html"><img src="../img/thumbs/the-hierophant.webp" alt="El Hierofante, carta del tarot Rider-Waite" width="120" height="207" loading="lazy" /><span>El Hierofante</span></a></li>
-            <li><a href="cards/the-lovers.html"><img src="../img/thumbs/the-lovers.webp" alt="Los Enamorados, carta del tarot Rider-Waite" width="120" height="207" loading="lazy" /><span>Los Enamorados</span></a></li>
-            <li><a href="cards/the-chariot.html"><img src="../img/thumbs/the-chariot.webp" alt="El Carro, carta del tarot Rider-Waite" width="120" height="207" loading="lazy" /><span>El Carro</span></a></li>
-            <li><a href="cards/strength.html"><img src="../img/thumbs/strength.webp" alt="La Fuerza, carta del tarot Rider-Waite" width="120" height="207" loading="lazy" /><span>La Fuerza</span></a></li>
-            <li><a href="cards/the-hermit.html"><img src="../img/thumbs/the-hermit.webp" alt="El Ermitaño, carta del tarot Rider-Waite" width="120" height="207" loading="lazy" /><span>El Ermitaño</span></a></li>
-            <li><a href="cards/wheel-of-fortune.html"><img src="../img/thumbs/wheel-of-fortune.webp" alt="La Rueda de la Fortuna, carta del tarot Rider-Waite" width="120" height="207" loading="lazy" /><span>La Rueda de la Fortuna</span></a></li>
-            <li><a href="cards/justice.html"><img src="../img/thumbs/justice.webp" alt="La Justicia, carta del tarot Rider-Waite" width="120" height="207" loading="lazy" /><span>La Justicia</span></a></li>
-            <li><a href="cards/the-hanged-man.html"><img src="../img/thumbs/the-hanged-man.webp" alt="El Colgado, carta del tarot Rider-Waite" width="120" height="207" loading="lazy" /><span>El Colgado</span></a></li>
-            <li><a href="cards/death.html"><img src="../img/thumbs/death.webp" alt="La Muerte, carta del tarot Rider-Waite" width="120" height="207" loading="lazy" /><span>La Muerte</span></a></li>
-            <li><a href="cards/temperance.html"><img src="../img/thumbs/temperance.webp" alt="La Templanza, carta del tarot Rider-Waite" width="120" height="207" loading="lazy" /><span>La Templanza</span></a></li>
-            <li><a href="cards/the-devil.html"><img src="../img/thumbs/the-devil.webp" alt="El Diablo, carta del tarot Rider-Waite" width="120" height="207" loading="lazy" /><span>El Diablo</span></a></li>
-            <li><a href="cards/the-tower.html"><img src="../img/thumbs/the-tower.webp" alt="La Torre, carta del tarot Rider-Waite" width="120" height="207" loading="lazy" /><span>La Torre</span></a></li>
-            <li><a href="cards/the-star.html"><img src="../img/thumbs/the-star.webp" alt="La Estrella, carta del tarot Rider-Waite" width="120" height="207" loading="lazy" /><span>La Estrella</span></a></li>
-            <li><a href="cards/the-moon.html"><img src="../img/thumbs/the-moon.webp" alt="La Luna, carta del tarot Rider-Waite" width="120" height="207" loading="lazy" /><span>La Luna</span></a></li>
-            <li><a href="cards/the-sun.html"><img src="../img/thumbs/the-sun.webp" alt="El Sol, carta del tarot Rider-Waite" width="120" height="207" loading="lazy" /><span>El Sol</span></a></li>
-            <li><a href="cards/judgement.html"><img src="../img/thumbs/judgement.webp" alt="El Juicio, carta del tarot Rider-Waite" width="120" height="207" loading="lazy" /><span>El Juicio</span></a></li>
-            <li><a href="cards/the-world.html"><img src="../img/thumbs/the-world.webp" alt="El Mundo, carta del tarot Rider-Waite" width="120" height="207" loading="lazy" /><span>El Mundo</span></a></li>
+            <li><a href="cards/the-fool.html" data-s="the-fool"><img src="../img/thumbs/the-fool.webp" alt="El Loco, carta del tarot Rider-Waite" width="120" height="207" loading="lazy" /><span>El Loco</span></a></li>
+            <li><a href="cards/the-magician.html" data-s="the-magician"><img src="../img/thumbs/the-magician.webp" alt="El Mago, carta del tarot Rider-Waite" width="120" height="207" loading="lazy" /><span>El Mago</span></a></li>
+            <li><a href="cards/the-high-priestess.html" data-s="the-high-priestess"><img src="../img/thumbs/the-high-priestess.webp" alt="La Suma Sacerdotisa, carta del tarot Rider-Waite" width="120" height="207" loading="lazy" /><span>La Suma Sacerdotisa</span></a></li>
+            <li><a href="cards/the-empress.html" data-s="the-empress"><img src="../img/thumbs/the-empress.webp" alt="La Emperatriz, carta del tarot Rider-Waite" width="120" height="207" loading="lazy" /><span>La Emperatriz</span></a></li>
+            <li><a href="cards/the-emperor.html" data-s="the-emperor"><img src="../img/thumbs/the-emperor.webp" alt="El Emperador, carta del tarot Rider-Waite" width="120" height="207" loading="lazy" /><span>El Emperador</span></a></li>
+            <li><a href="cards/the-hierophant.html" data-s="the-hierophant"><img src="../img/thumbs/the-hierophant.webp" alt="El Hierofante, carta del tarot Rider-Waite" width="120" height="207" loading="lazy" /><span>El Hierofante</span></a></li>
+            <li><a href="cards/the-lovers.html" data-s="the-lovers"><img src="../img/thumbs/the-lovers.webp" alt="Los Enamorados, carta del tarot Rider-Waite" width="120" height="207" loading="lazy" /><span>Los Enamorados</span></a></li>
+            <li><a href="cards/the-chariot.html" data-s="the-chariot"><img src="../img/thumbs/the-chariot.webp" alt="El Carro, carta del tarot Rider-Waite" width="120" height="207" loading="lazy" /><span>El Carro</span></a></li>
+            <li><a href="cards/strength.html" data-s="strength"><img src="../img/thumbs/strength.webp" alt="La Fuerza, carta del tarot Rider-Waite" width="120" height="207" loading="lazy" /><span>La Fuerza</span></a></li>
+            <li><a href="cards/the-hermit.html" data-s="the-hermit"><img src="../img/thumbs/the-hermit.webp" alt="El Ermitaño, carta del tarot Rider-Waite" width="120" height="207" loading="lazy" /><span>El Ermitaño</span></a></li>
+            <li><a href="cards/wheel-of-fortune.html" data-s="wheel-of-fortune"><img src="../img/thumbs/wheel-of-fortune.webp" alt="La Rueda de la Fortuna, carta del tarot Rider-Waite" width="120" height="207" loading="lazy" /><span>La Rueda de la Fortuna</span></a></li>
+            <li><a href="cards/justice.html" data-s="justice"><img src="../img/thumbs/justice.webp" alt="La Justicia, carta del tarot Rider-Waite" width="120" height="207" loading="lazy" /><span>La Justicia</span></a></li>
+            <li><a href="cards/the-hanged-man.html" data-s="the-hanged-man"><img src="../img/thumbs/the-hanged-man.webp" alt="El Colgado, carta del tarot Rider-Waite" width="120" height="207" loading="lazy" /><span>El Colgado</span></a></li>
+            <li><a href="cards/death.html" data-s="death"><img src="../img/thumbs/death.webp" alt="La Muerte, carta del tarot Rider-Waite" width="120" height="207" loading="lazy" /><span>La Muerte</span></a></li>
+            <li><a href="cards/temperance.html" data-s="temperance"><img src="../img/thumbs/temperance.webp" alt="La Templanza, carta del tarot Rider-Waite" width="120" height="207" loading="lazy" /><span>La Templanza</span></a></li>
+            <li><a href="cards/the-devil.html" data-s="the-devil"><img src="../img/thumbs/the-devil.webp" alt="El Diablo, carta del tarot Rider-Waite" width="120" height="207" loading="lazy" /><span>El Diablo</span></a></li>
+            <li><a href="cards/the-tower.html" data-s="the-tower"><img src="../img/thumbs/the-tower.webp" alt="La Torre, carta del tarot Rider-Waite" width="120" height="207" loading="lazy" /><span>La Torre</span></a></li>
+            <li><a href="cards/the-star.html" data-s="the-star"><img src="../img/thumbs/the-star.webp" alt="La Estrella, carta del tarot Rider-Waite" width="120" height="207" loading="lazy" /><span>La Estrella</span></a></li>
+            <li><a href="cards/the-moon.html" data-s="the-moon"><img src="../img/thumbs/the-moon.webp" alt="La Luna, carta del tarot Rider-Waite" width="120" height="207" loading="lazy" /><span>La Luna</span></a></li>
+            <li><a href="cards/the-sun.html" data-s="the-sun"><img src="../img/thumbs/the-sun.webp" alt="El Sol, carta del tarot Rider-Waite" width="120" height="207" loading="lazy" /><span>El Sol</span></a></li>
+            <li><a href="cards/judgement.html" data-s="judgement"><img src="../img/thumbs/judgement.webp" alt="El Juicio, carta del tarot Rider-Waite" width="120" height="207" loading="lazy" /><span>El Juicio</span></a></li>
+            <li><a href="cards/the-world.html" data-s="the-world"><img src="../img/thumbs/the-world.webp" alt="El Mundo, carta del tarot Rider-Waite" width="120" height="207" loading="lazy" /><span>El Mundo</span></a></li>
           </ul>
         </section>
         <section class="block faq">
@@ -124,6 +194,7 @@
         <footer class="page-footer">
           <div class="footer-links">
             <a href="../es/">Inicio</a>
+            <a href="../es/card-of-the-day/">Carta del día del tarot</a>
             <a href="../es/cards/">Significado de las 78 cartas del tarot</a>
             <a href="../privacy.html?lang=es">Política de privacidad</a>
             <a href="../terms.html?lang=es">Términos de uso</a>
@@ -134,5 +205,10 @@
         </footer>
       </div>
     </main>
+    <aside class="app-bar" data-bar hidden>
+      <span>Aprende tarot en la app Arcanum</span>
+      <a class="play-button small" href="https://play.google.com/store/apps/details?id=app.arcanum.tarot&amp;hl=es&amp;referrer=utm_source%3Dsite%26utm_medium%3Dbar" rel="noopener">Descargar</a>
+      <button type="button" aria-label="Cerrar">×</button>
+    </aside>
   </body>
 </html>

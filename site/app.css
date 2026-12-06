@@ -7,28 +7,28 @@
   font-family: "Cormorant Garamond";
   src: url("fonts/cormorant-500.woff2") format("woff2");
   font-weight: 500;
-  font-display: swap;
+  font-display: optional;
 }
 
 @font-face {
   font-family: "Cormorant Garamond";
   src: url("fonts/cormorant-600.woff2") format("woff2");
   font-weight: 600;
-  font-display: swap;
+  font-display: optional;
 }
 
 @font-face {
   font-family: "Manrope";
   src: url("fonts/manrope-400.woff2") format("woff2");
   font-weight: 400;
-  font-display: swap;
+  font-display: optional;
 }
 
 @font-face {
   font-family: "Manrope";
   src: url("fonts/manrope-700.woff2") format("woff2");
   font-weight: 700;
-  font-display: swap;
+  font-display: optional;
 }
 
 :root {
@@ -97,6 +97,32 @@ body::before {
   background-size: 420px 420px, 310px 310px, 520px 520px, 270px 270px, 380px 380px, 230px 230px, 460px 460px, 340px 340px;
 }
 
+/* Второй слой звёзд медленно мерцает */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    radial-gradient(1.6px 1.6px at 30% 22%, rgba(240, 217, 164, 0.95) 50%, transparent 51%),
+    radial-gradient(1.4px 1.4px at 76% 64%, rgba(214, 222, 250, 0.9) 50%, transparent 51%),
+    radial-gradient(1.8px 1.8px at 8% 80%, rgba(214, 222, 250, 0.85) 50%, transparent 51%),
+    radial-gradient(1.4px 1.4px at 62% 12%, rgba(240, 217, 164, 0.9) 50%, transparent 51%);
+  background-size: 610px 610px, 490px 490px, 730px 730px, 550px 550px;
+  animation: twinkle 5s ease-in-out infinite alternate;
+}
+
+@keyframes twinkle {
+  from {
+    opacity: 0.15;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
 a {
   color: var(--accent);
 }
@@ -161,6 +187,11 @@ a {
 
 .nav-link:hover {
   color: var(--accent);
+}
+
+.site-nav {
+  display: flex;
+  gap: 18px;
 }
 
 .lang-switch {
@@ -304,56 +335,120 @@ section.block {
   padding: clamp(12px, 3vw, 40px) 0 0;
 }
 
-/* Золотые орбиты за кадрами приложения */
+/* Кадр приложения, две карты за ним и золотые орбиты */
 .hero-art {
   position: relative;
-  display: flex;
-  justify-content: center;
-  gap: 14px;
-  padding: 30px 0;
+  display: grid;
+  place-items: center;
+  min-height: 520px;
+  padding: 20px 0;
 }
 
-.hero-art::before,
-.hero-art::after {
-  content: "";
+/* Орбиты вращаются внутри своей рамки: углы вращающегося квадрата не должны расширять страницу */
+.sky {
   position: absolute;
-  top: 50%;
-  left: 50%;
-  border-radius: 50%;
-  transform: translate(-50%, -50%);
+  inset: 0;
+  overflow: hidden;
   pointer-events: none;
 }
 
-.hero-art::before {
-  width: min(520px, 110%);
+.orbit {
+  position: absolute;
+  top: 50%;
+  left: 50%;
   aspect-ratio: 1;
+  border-radius: 50%;
+  translate: -50% -50%;
+  pointer-events: none;
+}
+
+.orbit.o1 {
+  width: min(500px, 94%);
   border: 1px solid rgba(226, 189, 114, 0.28);
-  box-shadow: 0 0 120px 10px rgba(255, 198, 112, 0.10) inset;
+  box-shadow: 0 0 120px 10px rgba(255, 198, 112, 0.1) inset;
+  animation: spin 90s linear infinite;
 }
 
-.hero-art::after {
-  width: min(380px, 82%);
-  aspect-ratio: 1;
+.orbit.o2 {
+  width: min(372px, 78%);
   border: 1px dashed rgba(226, 189, 114, 0.35);
+  animation: spin 140s linear infinite reverse;
 }
 
-.hero-art img {
+/* Планеты на орбитах */
+.orbit::after {
+  content: "";
+  position: absolute;
+  top: 14.6%;
+  left: 14.6%;
+  width: 9px;
+  height: 9px;
+  margin: -4.5px;
+  border-radius: 50%;
+  background: var(--accent2);
+  box-shadow: 0 0 14px 3px var(--glow);
+}
+
+.orbit.o2::after {
+  top: 85.4%;
+  width: 6px;
+  height: 6px;
+  margin: -3px;
+}
+
+.hero-phone {
   position: relative;
-  z-index: 1;
-  width: 31%;
-  max-width: 190px;
+  z-index: 2;
+  width: min(250px, 52%);
   height: auto;
-  border-radius: 18px;
+  border-radius: 26px;
   border: 1px solid var(--frame);
-  box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.8);
+  box-shadow: 0 0 0 6px rgba(10, 12, 29, 0.7), 0 40px 80px -30px rgba(0, 0, 0, 0.9), 0 0 90px -20px var(--glow);
+  animation: float 7s ease-in-out infinite;
 }
 
-.hero-art img:nth-child(1) {
-  transform: translateY(18px) rotate(-4deg);
+.hero-card {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  left: 50%;
+  width: min(150px, 29%);
+  height: auto;
+  border-radius: 10px;
+  border: 1px solid var(--frame);
+  box-shadow: 0 24px 50px -18px rgba(0, 0, 0, 0.85);
+  animation: float 9s ease-in-out infinite;
 }
 
-.hero-art img:nth-child(3) {
-  transform: translateY(18px) rotate(4deg);
+.hero-card.c1 {
+  translate: -150% -62%;
+  rotate: -13deg;
+}
+
+.hero-card.c2 {
+  translate: 50% -38%;
+  rotate: 11deg;
+  animation-delay: -4s;
+}
+
+@keyframes spin {
+  to {
+    rotate: 360deg;
+  }
+}
+
+@keyframes float {
+  50% {
+    transform: translateY(-9px);
+  }
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin: 22px 0 0;
 }
 
 .stats {
@@ -699,10 +794,6 @@ section.block {
     font-size: 16px;
   }
 
-  .nav-link {
-    display: none;
-  }
-
   .stats {
     grid-template-columns: 1fr 1fr;
   }
@@ -719,6 +810,24 @@ section.block {
   .site-header .play-button {
     display: none;
   }
+
+  /* Навигация уходит второй строкой под название */
+  .site-header .wrap {
+    flex-wrap: wrap;
+    gap: 0 12px;
+  }
+
+  .site-nav {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+    gap: 26px;
+    padding: 2px 0 10px;
+  }
+
+  .hero-art {
+    min-height: 430px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -729,6 +838,13 @@ section.block {
   .play-button,
   .card-grid img {
     transition: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
   }
 }
 
@@ -780,5 +896,763 @@ section.block {
 @media (max-width: 560px) {
   .lang-list {
     grid-template-columns: 1fr;
+  }
+}
+
+/* ══ Живые части (site.js) ══ */
+
+.play-button.plain::before {
+  display: none;
+}
+
+button.play-button {
+  border: 0;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+/* Блик по главной кнопке */
+.play-button:not(.small) {
+  position: relative;
+  overflow: hidden;
+}
+
+.play-button:not(.small)::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -60%;
+  width: 40%;
+  height: 100%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+  transform: skewX(-18deg);
+  animation: sheen 6s ease-in-out infinite;
+}
+
+@keyframes sheen {
+  0%,
+  70% {
+    left: -60%;
+  }
+
+  100% {
+    left: 130%;
+  }
+}
+
+.ghost {
+  display: inline-flex;
+  align-items: center;
+  padding: 12px 20px;
+  border: 1px solid var(--frame);
+  border-radius: 14px;
+  background: rgba(226, 189, 114, 0.06);
+  color: var(--accent2);
+  font: 700 15px/1.2 var(--sans);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.ghost:hover {
+  border-color: var(--accent);
+  background: rgba(226, 189, 114, 0.14);
+}
+
+.text-link {
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.text-link:hover {
+  text-decoration: underline;
+}
+
+/* Появление блоков при прокрутке */
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.reveal.in {
+  opacity: 1;
+  transform: none;
+}
+
+/* ── Карта дня ── */
+
+.day {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: 28px 48px;
+  align-items: center;
+  padding: clamp(24px, 4vw, 44px);
+  border: 1px solid var(--frame);
+  border-radius: 28px;
+  background:
+    radial-gradient(60% 90% at 80% 40%, rgba(226, 189, 114, 0.13) 0%, transparent 70%),
+    radial-gradient(50% 80% at 0% 0%, rgba(70, 92, 185, 0.22) 0%, transparent 70%),
+    var(--panel);
+  scroll-margin-top: 84px;
+}
+
+html:not(.js) .day-stage {
+  display: none;
+}
+
+html:not(.js) .day {
+  grid-template-columns: 1fr;
+}
+
+.day.picked .day-intro,
+.day.picked .day-copy > h2 {
+  display: none;
+}
+
+.day-name {
+  margin: 0 0 4px;
+  font-size: clamp(24px, 2.6vw, 30px);
+  line-height: 1.2;
+}
+
+.day-result .chips {
+  margin: 12px 0 16px;
+}
+
+.day-text {
+  font-size: 17.5px;
+}
+
+.day-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 20px;
+  margin: 18px 0 6px;
+}
+
+.day-actions .ghost {
+  padding: 8px 16px;
+  border-radius: 10px;
+  font-size: 14px;
+}
+
+.day-result:not([hidden]) {
+  animation: rise 0.8s 0.5s both;
+}
+
+.day.instant .day-result {
+  animation: none;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+.day-stage {
+  display: flex;
+  justify-content: center;
+  gap: clamp(10px, 2vw, 20px);
+  perspective: 1200px;
+}
+
+.tcard {
+  flex: 1 1 0;
+  max-width: 168px;
+  aspect-ratio: 240 / 413;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.45s ease, filter 0.45s ease;
+}
+
+.tcard:nth-child(1) {
+  transform: rotate(-5deg) translateY(10px);
+}
+
+.tcard:nth-child(3) {
+  transform: rotate(5deg) translateY(10px);
+}
+
+.day:not(.picked) .tcard:hover,
+.day:not(.picked) .tcard:focus-visible {
+  transform: translateY(-12px) scale(1.03);
+}
+
+.tcard-in {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.9s cubic-bezier(0.3, 0.8, 0.2, 1);
+}
+
+.tcard.on .tcard-in {
+  transform: rotateY(180deg);
+}
+
+.day.instant .tcard,
+.day.instant .tcard-in {
+  transition: none;
+}
+
+.tcard-back,
+.tcard-face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 12px;
+  border: 1px solid var(--frame);
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  box-shadow: 0 22px 44px -20px rgba(0, 0, 0, 0.9);
+}
+
+/* Рубашка: ночное небо, орбиты и звезда — рисуется без картинок */
+.tcard-back {
+  background:
+    radial-gradient(circle at 50% 50%, transparent 0 17%, rgba(226, 189, 114, 0.55) 17.4% 18%, transparent 18.4% 30%, rgba(226, 189, 114, 0.3) 30.4% 31%, transparent 31.4%),
+    radial-gradient(1.5px 1.5px at 22% 16%, #f0d9a4 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 78% 28%, #d6defa 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 30% 82%, #d6defa 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 74% 74%, #f0d9a4 50%, transparent 51%),
+    radial-gradient(120% 80% at 50% 0%, #2a3470 0%, #121636 60%, #0a0c1d 100%);
+}
+
+.tcard-back::before {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border: 1px solid rgba(226, 189, 114, 0.45);
+  border-radius: 7px;
+}
+
+.tcard-back::after {
+  content: "✦";
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 30px;
+  color: var(--accent2);
+  text-shadow: 0 0 18px var(--glow);
+}
+
+.day:not(.picked) .tcard:hover .tcard-back {
+  border-color: var(--accent);
+  box-shadow: 0 0 46px -6px var(--glow), 0 22px 44px -20px rgba(0, 0, 0, 0.9);
+}
+
+.tcard-face {
+  transform: rotateY(180deg);
+  background: #121636;
+}
+
+.tcard-face img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.day.picked .tcard {
+  cursor: default;
+  opacity: 0.28;
+  filter: saturate(0.6);
+  transform: scale(0.84);
+}
+
+.day.picked .tcard.on {
+  cursor: pointer;
+  opacity: 1;
+  filter: none;
+  transform: scale(1.12);
+  z-index: 1;
+}
+
+.day.picked .tcard.on .tcard-face {
+  border-color: var(--accent);
+  box-shadow: 0 0 70px -8px rgba(255, 198, 112, 0.55), 0 22px 44px -20px rgba(0, 0, 0, 0.9);
+}
+
+.week {
+  grid-column: 1 / -1;
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+}
+
+.week-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 16px;
+  margin: 0 0 12px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.week-head b {
+  color: var(--head);
+}
+
+.day-streak {
+  color: var(--accent2);
+  font-weight: 700;
+}
+
+.week ol {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: clamp(6px, 1.4vw, 14px);
+  max-width: 470px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.week li {
+  text-align: center;
+  font-size: 12px;
+  text-transform: capitalize;
+  color: var(--muted);
+}
+
+.week li.today {
+  color: var(--accent2);
+  font-weight: 700;
+}
+
+.week li > a,
+.week li > i {
+  display: block;
+  aspect-ratio: 120 / 207;
+  margin-bottom: 6px;
+  overflow: hidden;
+  border: 1px dashed var(--line);
+  border-radius: 8px;
+}
+
+.week li > a {
+  border: 1px solid var(--frame);
+}
+
+.week li.today > i {
+  border-color: var(--frame);
+}
+
+.week img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.day-head {
+  max-width: 820px;
+}
+
+.day-head + .day {
+  margin-top: 28px;
+}
+
+.prose p {
+  max-width: 72ch;
+}
+
+/* ── Кадры приложения ── */
+
+.shots {
+  display: flex;
+  gap: 18px;
+  margin: 0 -20px;
+  padding: 10px 20px 18px;
+  overflow-x: auto;
+  list-style: none;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+}
+
+.shots li {
+  flex: 0 0 auto;
+  width: 214px;
+  scroll-snap-align: center;
+  text-align: center;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.shots img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: 10px;
+  border-radius: 20px;
+  border: 1px solid var(--line);
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+/* На широком экране все шесть кадров видны сразу, без прокрутки */
+@media (min-width: 900px) {
+  .shots {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    margin: 0;
+    padding: 10px 0 0;
+    overflow: visible;
+  }
+
+  .shots li {
+    width: auto;
+  }
+
+  .shots img {
+    border-radius: 16px;
+  }
+}
+
+.shots li:hover img {
+  transform: translateY(-6px);
+  border-color: var(--frame);
+  box-shadow: 0 24px 50px -24px var(--glow);
+}
+
+/* ── Игра «Угадай карту» ── */
+
+.quiz {
+  padding: clamp(24px, 4vw, 44px);
+  border-radius: 28px;
+}
+
+html:not(.js) .quiz {
+  display: none;
+}
+
+.quiz-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 32px;
+  align-items: center;
+}
+
+.quiz-deco {
+  display: flex;
+  padding: 10px 30px;
+}
+
+.quiz-deco img {
+  width: 104px;
+  height: auto;
+  margin: 0 -18px;
+  border-radius: 9px;
+  border: 1px solid var(--frame);
+  box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.9);
+}
+
+.quiz-deco img:nth-child(1) {
+  transform: rotate(-10deg) translateY(8px);
+}
+
+.quiz-deco img:nth-child(2) {
+  position: relative;
+  z-index: 1;
+  transform: translateY(-6px);
+}
+
+.quiz-deco img:nth-child(3) {
+  transform: rotate(10deg) translateY(8px);
+}
+
+.quiz-play {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: 36px;
+  align-items: center;
+}
+
+.quiz-play[hidden],
+.quiz-intro[hidden] {
+  display: none;
+}
+
+/* Название на карте напечатано — прячем поля сверху и снизу, чтобы не подсказывать */
+.quiz-card {
+  aspect-ratio: 240 / 330;
+  overflow: hidden;
+  border-radius: 14px;
+  border: 1px solid var(--frame);
+  box-shadow: 0 0 60px -14px var(--glow);
+}
+
+.quiz-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: -13%;
+}
+
+.quiz-side h3 {
+  margin: 0 0 16px;
+  font-size: 28px;
+}
+
+.quiz-opts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.quiz-opts button {
+  padding: 14px 12px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: rgba(24, 30, 62, 0.7);
+  color: var(--text);
+  font: 700 15px/1.25 var(--sans);
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease, transform 0.15s ease;
+}
+
+.quiz-opts button:hover:enabled {
+  border-color: var(--frame);
+  transform: translateY(-2px);
+}
+
+.quiz-opts button.ok {
+  border-color: #7fd6a4;
+  background: rgba(127, 214, 164, 0.16);
+  color: #c9f2dc;
+}
+
+.quiz-opts button.no {
+  border-color: #e08a8a;
+  background: rgba(224, 138, 138, 0.14);
+  color: #f6cfcf;
+}
+
+.quiz-kw {
+  min-height: 2.8em;
+  margin-bottom: 0;
+}
+
+.quiz-end {
+  text-align: center;
+}
+
+.quiz-score {
+  margin: 0;
+  font-family: var(--display);
+  font-size: clamp(48px, 7vw, 72px);
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--accent2);
+}
+
+.quiz-msg {
+  font-size: 18px;
+}
+
+/* ── Открытые карты ── */
+
+.card-grid a {
+  position: relative;
+}
+
+.card-grid a.seen img {
+  border-color: var(--frame);
+}
+
+.card-grid a.seen::after {
+  content: "✦";
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: rgba(10, 12, 29, 0.85);
+  border: 1px solid var(--frame);
+  font-size: 11px;
+  color: var(--accent2);
+}
+
+.seen[data-seen] {
+  max-width: 620px;
+  margin-top: 22px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.seen[data-seen] b {
+  color: var(--accent2);
+}
+
+.seen-bar {
+  height: 6px;
+  margin-bottom: 8px;
+  border-radius: 99px;
+  background: var(--line);
+  overflow: hidden;
+}
+
+.seen-bar i {
+  display: block;
+  height: 100%;
+  border-radius: 99px;
+  background: linear-gradient(90deg, var(--frame), var(--accent2));
+}
+
+/* ── Страница карты: переворот и случайная карта ── */
+
+.card-image {
+  transition: transform 0.8s cubic-bezier(0.3, 0.8, 0.2, 1);
+}
+
+.card-image.rev {
+  transform: rotate(180deg);
+}
+
+.flip {
+  margin-top: 18px;
+  padding: 9px 16px;
+  border-radius: 10px;
+  font-size: 14px;
+}
+
+.prev-next {
+  align-items: center;
+}
+
+.prev-next .random {
+  font-weight: 400;
+  color: var(--accent2);
+  white-space: nowrap;
+}
+
+.card-body h2::before {
+  content: "✦";
+  margin-right: 10px;
+  font-size: 0.6em;
+  vertical-align: middle;
+  color: var(--accent);
+}
+
+.more h2::before {
+  content: none;
+}
+
+/* ── Плашка приложения на телефоне ── */
+
+.app-bar {
+  display: none;
+}
+
+@media (max-width: 860px) {
+  .day {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .day-stage {
+    order: -1;
+    padding: 6px 0 14px;
+  }
+
+  .quiz-intro {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .quiz-deco {
+    justify-content: center;
+    order: -1;
+  }
+}
+
+@media (max-width: 560px) {
+  .app-bar:not([hidden]) {
+    position: fixed;
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 8px 10px 14px;
+    border: 1px solid var(--frame);
+    border-radius: 16px;
+    background: rgba(16, 20, 44, 0.94);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 16px 40px -12px rgba(0, 0, 0, 0.9);
+    font-size: 13.5px;
+    line-height: 1.3;
+    color: var(--head);
+    animation: rise 0.5s both;
+  }
+
+  .app-bar span {
+    flex: 1;
+  }
+
+  /* Пока плашка на экране, подвал не должен под неё прятаться */
+  .has-bar .page-footer {
+    padding-bottom: 104px;
+  }
+
+  .app-bar button {
+    width: 32px;
+    height: 32px;
+    border: 0;
+    background: none;
+    color: var(--muted);
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  .hero-actions .play-button,
+  .hero-actions .ghost {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .quiz-play {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+
+  .quiz-card {
+    width: 170px;
+    margin: 0 auto;
+  }
+
+  .quiz-side {
+    text-align: center;
+  }
+
+  .prev-next {
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+
+  .prev-next .random {
+    order: 3;
+    width: 100%;
+    text-align: center;
+  }
+}
+
+@media print {
+  .reveal {
+    opacity: 1;
+    transform: none;
   }
 }

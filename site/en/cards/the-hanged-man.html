@@ -21,15 +21,21 @@
     <meta name="twitter:card" content="summary" />
     <link rel="icon" href="../../img/icon-64.png" />
     <link rel="preload" href="../../fonts/cormorant-600.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="../../fonts/manrope-400.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="../../fonts/manrope-700.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="../../app.css" />
+    <script src="../../site.js" defer></script>
     <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "The Hanged Man — Tarot Card Meaning", "description": "The Hanged Man tarot card meaning: upright and reversed, love, career, money, health, card of the day. Keywords: pause, new perspective, surrender, letting go.", "inLanguage": "en", "image": "https://sivyankof.github.io/arcanum/img/cards/the-hanged-man.jpg", "mainEntityOfPage": "https://sivyankof.github.io/arcanum/en/cards/the-hanged-man.html", "keywords": "pause, new perspective, surrender, letting go", "datePublished": "2026-12-06", "dateModified": "2026-12-06", "author": {"@type": "Organization", "name": "Arcanum", "url": "https://sivyankof.github.io/arcanum/en/"}, "publisher": {"@type": "Organization", "name": "Arcanum", "logo": {"@type": "ImageObject", "url": "https://sivyankof.github.io/arcanum/img/icon.png"}}}</script>
     <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://sivyankof.github.io/arcanum/en/"}, {"@type": "ListItem", "position": 2, "name": "Tarot Card Meanings", "item": "https://sivyankof.github.io/arcanum/en/cards/"}, {"@type": "ListItem", "position": 3, "name": "The Hanged Man", "item": "https://sivyankof.github.io/arcanum/en/cards/the-hanged-man.html"}]}</script>
   </head>
-  <body>
+  <body data-lang="en">
     <header class="site-header">
       <div class="wrap">
         <a class="brand" href="../../en/"><img src="../../img/icon-64.png" alt="" width="30" height="30" />Arcanum</a>
-        <a class="nav-link" href="../../en/cards/">Card meanings</a>
+        <nav class="site-nav">
+          <a class="nav-link" href="../../en/card-of-the-day/">Card of the day</a>
+          <a class="nav-link" href="../../en/cards/">Card meanings</a>
+        </nav>
         <nav class="lang-switch" aria-label="Language">
           <a href="../../ru/cards/the-hanged-man.html" hreflang="ru" lang="ru">RU</a>
           <a href="../../en/cards/the-hanged-man.html" hreflang="en" lang="en" class="active" aria-current="page">EN</a>
@@ -43,13 +49,14 @@
     <main>
       <div class="wrap">
         <p class="crumbs"><a href="../">Home</a> › <a href="./">Tarot Card Meanings</a> › <a href="./#major">Major Arcana</a></p>
-        <article class="card-layout">
+        <article class="card-layout" data-slug="the-hanged-man">
           <header class="card-head">
             <h1>The Hanged Man — Tarot Card Meaning</h1>
             <p class="lead">What the The Hanged Man tarot card means: upright and reversed, in love, work, money and health, as a card of the day, and the symbols in the picture.</p>
           </header>
           <aside class="card-side">
             <img class="card-image" src="../../img/cards/the-hanged-man.jpg" alt="The Hanged Man tarot card, Rider-Waite deck" width="400" height="688" fetchpriority="high" />
+            <button type="button" class="ghost flip" data-flip data-a="Reverse the card" data-b="Turn it upright" hidden>Reverse the card</button>
             <ul class="chips" aria-label="Keywords">
               <li>pause</li>
               <li>new perspective</li>
@@ -99,15 +106,16 @@
             </section>
             <h2>Related cards</h2>
             <ul class="card-grid related">
-            <li><a href="temperance.html"><img src="../../img/thumbs/temperance.webp" alt="Temperance tarot card, Rider-Waite deck" width="120" height="207" loading="lazy" /><span>Temperance</span></a></li>
-            <li><a href="wheel-of-fortune.html"><img src="../../img/thumbs/wheel-of-fortune.webp" alt="Wheel of Fortune tarot card, Rider-Waite deck" width="120" height="207" loading="lazy" /><span>Wheel of Fortune</span></a></li>
+            <li><a href="temperance.html" data-s="temperance"><img src="../../img/thumbs/temperance.webp" alt="Temperance tarot card, Rider-Waite deck" width="120" height="207" loading="lazy" /><span>Temperance</span></a></li>
+            <li><a href="wheel-of-fortune.html" data-s="wheel-of-fortune"><img src="../../img/thumbs/wheel-of-fortune.webp" alt="Wheel of Fortune tarot card, Rider-Waite deck" width="120" height="207" loading="lazy" /><span>Wheel of Fortune</span></a></li>
             </ul>
-            <nav class="prev-next"><a href="justice.html" rel="prev">← Justice</a><a href="death.html" rel="next">Death →</a></nav>
+            <nav class="prev-next"><a href="justice.html" rel="prev">← Justice</a><a href="./" data-random="" class="random">✦ Random card</a><a href="death.html" rel="next">Death →</a></nav>
           </div>
         </article>
         <footer class="page-footer">
           <div class="footer-links">
             <a href="../../en/">Home</a>
+            <a href="../../en/card-of-the-day/">Tarot card of the day</a>
             <a href="../../en/cards/">All 78 tarot card meanings</a>
             <a href="../../privacy.html?lang=en">Privacy Policy</a>
             <a href="../../terms.html?lang=en">Terms of Use</a>
@@ -118,5 +126,10 @@
         </footer>
       </div>
     </main>
+    <aside class="app-bar" data-bar hidden>
+      <span>Learn tarot in the Arcanum app</span>
+      <a class="play-button small" href="https://play.google.com/store/apps/details?id=app.arcanum.tarot&amp;hl=en&amp;referrer=utm_source%3Dsite%26utm_medium%3Dbar" rel="noopener">Get the app</a>
+      <button type="button" aria-label="Close">×</button>
+    </aside>
   </body>
 </html>

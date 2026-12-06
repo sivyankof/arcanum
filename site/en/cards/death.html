@@ -21,15 +21,21 @@
     <meta name="twitter:card" content="summary" />
     <link rel="icon" href="../../img/icon-64.png" />
     <link rel="preload" href="../../fonts/cormorant-600.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="../../fonts/manrope-400.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="../../fonts/manrope-700.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="../../app.css" />
+    <script src="../../site.js" defer></script>
     <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Death — Tarot Card Meaning", "description": "Death tarot card meaning: upright and reversed, love, career, money, health, card of the day. Keywords: endings, transformation, transition, renewal.", "inLanguage": "en", "image": "https://sivyankof.github.io/arcanum/img/cards/death.jpg", "mainEntityOfPage": "https://sivyankof.github.io/arcanum/en/cards/death.html", "keywords": "endings, transformation, transition, renewal", "datePublished": "2026-12-06", "dateModified": "2026-12-06", "author": {"@type": "Organization", "name": "Arcanum", "url": "https://sivyankof.github.io/arcanum/en/"}, "publisher": {"@type": "Organization", "name": "Arcanum", "logo": {"@type": "ImageObject", "url": "https://sivyankof.github.io/arcanum/img/icon.png"}}}</script>
     <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://sivyankof.github.io/arcanum/en/"}, {"@type": "ListItem", "position": 2, "name": "Tarot Card Meanings", "item": "https://sivyankof.github.io/arcanum/en/cards/"}, {"@type": "ListItem", "position": 3, "name": "Death", "item": "https://sivyankof.github.io/arcanum/en/cards/death.html"}]}</script>
   </head>
-  <body>
+  <body data-lang="en">
     <header class="site-header">
       <div class="wrap">
         <a class="brand" href="../../en/"><img src="../../img/icon-64.png" alt="" width="30" height="30" />Arcanum</a>
-        <a class="nav-link" href="../../en/cards/">Card meanings</a>
+        <nav class="site-nav">
+          <a class="nav-link" href="../../en/card-of-the-day/">Card of the day</a>
+          <a class="nav-link" href="../../en/cards/">Card meanings</a>
+        </nav>
         <nav class="lang-switch" aria-label="Language">
           <a href="../../ru/cards/death.html" hreflang="ru" lang="ru">RU</a>
           <a href="../../en/cards/death.html" hreflang="en" lang="en" class="active" aria-current="page">EN</a>
@@ -43,13 +49,14 @@
     <main>
       <div class="wrap">
         <p class="crumbs"><a href="../">Home</a> › <a href="./">Tarot Card Meanings</a> › <a href="./#major">Major Arcana</a></p>
-        <article class="card-layout">
+        <article class="card-layout" data-slug="death">
           <header class="card-head">
             <h1>Death — Tarot Card Meaning</h1>
             <p class="lead">What the Death tarot card means: upright and reversed, in love, work, money and health, as a card of the day, and the symbols in the picture.</p>
           </header>
           <aside class="card-side">
             <img class="card-image" src="../../img/cards/death.jpg" alt="Death tarot card, Rider-Waite deck" width="400" height="688" fetchpriority="high" />
+            <button type="button" class="ghost flip" data-flip data-a="Reverse the card" data-b="Turn it upright" hidden>Reverse the card</button>
             <ul class="chips" aria-label="Keywords">
               <li>endings</li>
               <li>transformation</li>
@@ -99,15 +106,16 @@
             </section>
             <h2>Related cards</h2>
             <ul class="card-grid related">
-            <li><a href="the-devil.html"><img src="../../img/thumbs/the-devil.webp" alt="The Devil tarot card, Rider-Waite deck" width="120" height="207" loading="lazy" /><span>The Devil</span></a></li>
-            <li><a href="justice.html"><img src="../../img/thumbs/justice.webp" alt="Justice tarot card, Rider-Waite deck" width="120" height="207" loading="lazy" /><span>Justice</span></a></li>
+            <li><a href="the-devil.html" data-s="the-devil"><img src="../../img/thumbs/the-devil.webp" alt="The Devil tarot card, Rider-Waite deck" width="120" height="207" loading="lazy" /><span>The Devil</span></a></li>
+            <li><a href="justice.html" data-s="justice"><img src="../../img/thumbs/justice.webp" alt="Justice tarot card, Rider-Waite deck" width="120" height="207" loading="lazy" /><span>Justice</span></a></li>
             </ul>
-            <nav class="prev-next"><a href="the-hanged-man.html" rel="prev">← The Hanged Man</a><a href="temperance.html" rel="next">Temperance →</a></nav>
+            <nav class="prev-next"><a href="the-hanged-man.html" rel="prev">← The Hanged Man</a><a href="./" data-random="" class="random">✦ Random card</a><a href="temperance.html" rel="next">Temperance →</a></nav>
           </div>
         </article>
         <footer class="page-footer">
           <div class="footer-links">
             <a href="../../en/">Home</a>
+            <a href="../../en/card-of-the-day/">Tarot card of the day</a>
             <a href="../../en/cards/">All 78 tarot card meanings</a>
             <a href="../../privacy.html?lang=en">Privacy Policy</a>
             <a href="../../terms.html?lang=en">Terms of Use</a>
@@ -118,5 +126,10 @@
         </footer>
       </div>
     </main>
+    <aside class="app-bar" data-bar hidden>
+      <span>Learn tarot in the Arcanum app</span>
+      <a class="play-button small" href="https://play.google.com/store/apps/details?id=app.arcanum.tarot&amp;hl=en&amp;referrer=utm_source%3Dsite%26utm_medium%3Dbar" rel="noopener">Get the app</a>
+      <button type="button" aria-label="Close">×</button>
+    </aside>
   </body>
 </html>
