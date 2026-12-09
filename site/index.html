@@ -32,12 +32,15 @@
         location.replace(lang + '/');
       })();
     </script>
+    <!-- Счётчик async: при переадресации страница уходит раньше, чем он сработает, поэтому визит считает уже
+         страница языка, а здесь — только ручной выбор (?choose) -->
+    <script data-goatcounter="https://arcanum.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
   </head>
   <body>
     <header class="site-header">
       <div class="wrap">
         <a class="brand" href="./?choose"><img src="img/icon-64.png" alt="" width="30" height="30" />Arcanum</a>
-        <a class="play-button small" href="https://play.google.com/store/apps/details?id=app.arcanum.tarot&amp;hl=en&amp;referrer=utm_source%3Dsite%26utm_medium%3Droot" rel="noopener">Google Play</a>
+        <a class="play-button small" href="https://play.google.com/store/apps/details?id=app.arcanum.tarot&amp;hl=en&amp;referrer=utm_source%3Dsite%26utm_medium%3Droot" rel="noopener" data-goatcounter-click="store-android-root" data-goatcounter-title="en">Google Play</a>
       </div>
     </header>
 
