@@ -49,8 +49,7 @@
           <p>
             Анонимная статистика — начиная с версии 1.1.0 и только если вы разрешили её на отдельном
             экране (передумать можно в любой момент: Настройки → Анонимная статистика). Так мы
-            видим, какие уроки и игры помогают учиться, а где люди останавливаются. Уходит: какие
-            разделы, уроки и игры вы открываете, итоги игр и покупок, язык, страна из настроек
+            видим, какие уроки и игры помогают учиться, а где люди останавливаются. Уходит: какие разделы, уроки и игры вы открываете, на каком шаге и через сколько времени вы выходите из урока, разрешили ли вы напоминания и открываете ли их, итоги игр и покупок (с кодом ответа магазина), язык, страна из настроек
             телефона, версия приложения, время событий, случайные номера установки и сессии,
             название и версия библиотеки статистики. Не уходит никогда: имя, дата рождения, заметки,
             дневник, ответы рефлексии и вопросы к раскладам. Данные принимает сервис PostHog (серверы в ЕС, Франкфурт). Мы не продаём эти данные и не передаём их рекламодателям. События хранятся до 12 месяцев. IP-адрес и местоположение
@@ -73,7 +72,7 @@
             блок диагностики: версию приложения, систему, язык, тему и число записей истории, а в
             версии из магазина — ещё и ID покупателя, тот самый анонимный идентификатор установки,
             который получает RevenueCat. Если статистика включена, в письме есть и строка «ID
-            статистики» — случайный номер установки из сервиса статистики. Любую из этих строк можно
+            статистики» — случайный номер установки из сервиса статистики. Письмо с экрана подписки, когда оплата недоступна, содержит те же строки и код ответа магазина. Любую из этих строк можно
             стереть перед отправкой. Письма мы используем только для ответа, никому их не передаём и
             по вашей просьбе удалим переписку.
           </p>
@@ -208,7 +207,7 @@
             Anonymous statistics — from version 1.1.0, and only if you allow them on a separate
             screen (you can change your mind anytime: Settings → Anonymous statistics). This is how
             we see which lessons and games help people learn, and where they stop. What is sent:
-            which sections, lessons, and games you open, game and purchase results, language, the
+            which sections, lessons, and games you open, at which step and after how long you leave a lesson, whether you allowed reminders and whether you open them, game and purchase results (with the response code from the store), language, the
             country from your phone settings, app version, event times, random install and session
             numbers, and the name and version of the statistics library. Never sent: your name,
             birth date, notes, journal, reflection answers, and spread questions. The data is received by PostHog (servers in the EU, Frankfurt). We do not sell this data and do not pass it to advertisers. Events are kept for up
@@ -232,7 +231,7 @@
             number of history entries, and in the store version also your Customer ID — the same
             anonymous install identifier that RevenueCat receives. When statistics are on, the
             message also has a “Statistics ID” line — the random install number from the statistics
-            service. You can delete any of these lines before sending. We use emails only to reply,
+            service. A message sent from the subscription screen when payment is unavailable has the same lines plus the response code from the store. You can delete any of these lines before sending. We use emails only to reply,
             never share them, and will delete the conversation on request.
           </p>
 
@@ -365,7 +364,7 @@
             Estadísticas anónimas — desde la versión 1.1.0 y solo si las permites en una pantalla
             aparte (puedes cambiar de opinión cuando quieras: Ajustes → Estadísticas anónimas). Así
             vemos qué lecciones y juegos ayudan a aprender y dónde se detiene la gente. Se envía:
-            qué secciones, lecciones y juegos abres, los resultados de los juegos y de las compras,
+            qué secciones, lecciones y juegos abres, en qué paso y tras cuánto tiempo sales de una lección, si permitiste los recordatorios y si los abres, los resultados de los juegos y de las compras (con el código de respuesta de la tienda),
             el idioma, el país según los ajustes del teléfono, la versión de la app, la hora de los
             eventos, números aleatorios de instalación y de sesión, y el nombre y la versión de la
             biblioteca de estadísticas. Nunca se envía: tu nombre, tu fecha de nacimiento, tus
@@ -392,7 +391,7 @@
             tienda también tu ID de cliente, el mismo identificador anónimo de la instalación que
             recibe RevenueCat. Si las estadísticas están activadas, el mensaje incluye además la
             línea «ID de estadísticas»: el número aleatorio de la instalación en el servicio de
-            estadísticas. Puedes borrar cualquiera de estas líneas antes de enviarlo. Usamos los
+            estadísticas. El mensaje enviado desde la pantalla de suscripción cuando el pago no está disponible incluye las mismas líneas y el código de respuesta de la tienda. Puedes borrar cualquiera de estas líneas antes de enviarlo. Usamos los
             correos solo para responderte, no los compartimos con nadie y, si lo pides, eliminaremos
             la conversación.
           </p>
@@ -530,8 +529,7 @@
             Estatísticas anônimas — a partir da versão 1.1.0 e só se você permitir em uma tela
             separada (você pode mudar de ideia quando quiser: Configurações → Estatísticas
             anônimas). Assim vemos quais aulas e jogos ajudam a aprender e onde as pessoas param. O
-            que é enviado: quais seções, aulas e jogos você abre, os resultados dos jogos e das
-            compras, o idioma, o país definido nas configurações do celular, a versão do app, o horário dos
+            que é enviado: quais seções, aulas e jogos você abre, em qual passo e depois de quanto tempo você sai de uma aula, se você permitiu os lembretes e se os abre, os resultados dos jogos e das compras (com o código de resposta da loja), o idioma, o país definido nas configurações do celular, a versão do app, o horário dos
             eventos, números aleatórios da instalação e da sessão, e o nome e a versão da biblioteca
             de estatísticas. O que nunca é enviado: seu nome, data de nascimento, anotações, diário,
             respostas de reflexão e perguntas das tiragens. Os dados são recebidos pelo serviço PostHog (servidores na UE, Frankfurt). Não vendemos esses dados nem os repassamos a anunciantes. Os eventos ficam guardados por
@@ -556,7 +554,7 @@
             sistema, idioma, tema e número de registros do histórico, e na versão da loja também seu
             ID do cliente, o mesmo identificador anônimo da instalação que o RevenueCat recebe. Se
             as estatísticas estiverem ativadas, a mensagem inclui também a linha “ID de
-            estatísticas”: o número aleatório da instalação no serviço de estatísticas. Você pode
+            estatísticas”: o número aleatório da instalação no serviço de estatísticas. A mensagem enviada pela tela de assinatura quando o pagamento não está disponível traz as mesmas linhas e o código de resposta da loja. Você pode
             apagar qualquer uma dessas linhas antes de enviar. Usamos os e-mails só para responder,
             não os compartilhamos com ninguém e, se você pedir, apagaremos a conversa.
           </p>
