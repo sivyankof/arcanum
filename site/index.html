@@ -20,20 +20,18 @@
     <link rel="icon" href="img/icon-64.png" />
     <link rel="stylesheet" href="app.css" />
     <script>
-      // Сразу ведём на язык посетителя: сохранённый выбор, иначе язык браузера, иначе английский.
-      // Адрес с ?choose показывает список языков и ничего не переадресует.
+      // Ведём сами только на язык, уже выбранный на сайте; по языку браузера — нельзя (Google сочтёт /en/ копией).
+      // Адрес с ?choose показывает список всегда.
       (function () {
         var langs = ["ru", "en", "es", "pt"];
         if (location.search.indexOf('choose') !== -1) return;
         var lang = null;
         try { lang = localStorage.getItem('arcanum-lang'); } catch (e) {}
-        if (langs.indexOf(lang) === -1) lang = (navigator.language || '').slice(0, 2).toLowerCase();
-        if (langs.indexOf(lang) === -1) lang = 'en';
-        location.replace(lang + '/');
+        if (langs.indexOf(lang) !== -1) location.replace(lang + '/');
       })();
     </script>
-    <!-- Счётчик async: при переадресации страница уходит раньше, чем он сработает, поэтому визит считает уже
-         страница языка, а здесь — только ручной выбор (?choose) -->
+    <!-- Счётчик async: при переадресации страница уходит раньше, чем он сработает, поэтому такой визит
+         считает уже страница языка, а здесь — только показ списка языков -->
     <script data-goatcounter="https://arcanum.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
   </head>
   <body>
@@ -56,10 +54,12 @@
           <li><a href="pt/" hreflang="pt" lang="pt" data-pick="pt"><b>Português</b>Arcanum — Aprenda a Ler Tarô</a></li>
         </ul>
         <script>
-          // Ручной выбор запоминаем, чтобы в следующий раз открыть тот же язык
+          // Ручной выбор запоминаем, чтобы в следующий раз открыть тот же язык; ?choose в истории — чтобы «Назад»
+          // вернул к списку, а не переадресовал на только что выбранный язык
           document.querySelectorAll('[data-pick]').forEach(function (a) {
             a.addEventListener('click', function () {
               try { localStorage.setItem('arcanum-lang', a.getAttribute('data-pick')); } catch (e) {}
+              history.replaceState(null, '', './?choose');
             });
           });
         </script>

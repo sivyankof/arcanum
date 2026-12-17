@@ -8,7 +8,7 @@
   var FALLBACK = 'en';
 
   // Свои страницы сайта — только им дописывается ?lang=, внешние ссылки не трогаем
-  var SITE_PAGES = ['index.html', 'privacy.html', 'terms.html', 'support.html', ''];
+  var SITE_PAGES = ['privacy.html', 'terms.html', 'support.html', ''];
 
   function detectLang() {
     var query = new URLSearchParams(window.location.search).get('lang');
@@ -49,7 +49,7 @@
   }
 
   // Чтобы язык не терялся при переходе между страницами сайта, дописываем
-  // текущий ?lang= ко всем ссылкам на index/privacy/terms/support (переключатель
+  // текущий ?lang= ко всем ссылкам на privacy/terms/support (переключатель
   // языка сам задаёт lang в href — его не трогаем).
   function carryLang(lang) {
     var links = document.querySelectorAll('a[href]');
@@ -75,6 +75,15 @@
     }
   }
 
+  // Логотип в разметке ведёт на корень (список языков: сам корень язык не угадывает), а язык здесь
+  // уже известен — ведём сразу на его главную: «./» → «./ru/», «/arcanum/» → «/arcanum/ru/».
+  function brandToHome(lang) {
+    var brand = document.querySelector('a.brand');
+    if (brand) {
+      brand.setAttribute('href', brand.getAttribute('href') + lang + '/');
+    }
+  }
+
   // Якорь без языка (#deletion) ведёт к элементу текущего языка (#deletion-ru): id на странице
   // обязан быть уникальным, поэтому секция каждого языка несёт свой, а к элементу внутри
   // скрытой (hidden) секции браузер сам не скроллит — переход делаем после выбора языка.
@@ -94,5 +103,6 @@
   showLang(lang);
   highlightSwitch(lang);
   carryLang(lang);
+  brandToHome(lang);
   jumpToAnchor(lang);
 })();
